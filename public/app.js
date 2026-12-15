@@ -120,7 +120,16 @@ function guess(n) {
   if (x === G.t) { G.done = true; const s = st(key()); s.played++; s.tries += G.g.length; s.streak++; s.best = Math.max(s.best, s.streak); save(); }
   render(); if (!G.done) $('q').focus();
 }
+function home() {
+  loadId++; cur = null;
+  document.documentElement.style.setProperty('--acc', '#c8aa6e');
+  $('homepage').hidden = false; $('gamepage').hidden = true; $('tabs').hidden = true;
+  const played = u => Object.entries(store).filter(([k]) => k.startsWith(u.id + '/')).reduce((s, [, v]) => s + (v.played || 0), 0);
+  $('cards').innerHTML = man.universes.map(u => { const n = u.cats.reduce((s, c) => s + c.count, 0), p = played(u); return `<a class="card" href="#${u.id}/${u.cats[0].id}" style="--c:${u.acc}"><div class="ttl">${esc(u.label)}</div><p>${u.cats.map(c => esc(c.label)).join(' · ')}</p><small>${n.toLocaleString('fr-FR')} entrées${p ? ' · ' + p + ' trouvé' + (p > 1 ? 's' : '') : ''}</small></a>`; }).join('');
+  document.title = 'Infinidle'; window.scrollTo(0, 0);
+}
 function go(u, c) {
+  $('homepage').hidden = true; $('gamepage').hidden = false; $('tabs').hidden = false;
   cur = u; const U = man.universes.find(x => x.id === u);
   cat = c && U.cats.some(y => y.id === c) ? c : (catSel[u] || U.cats[0].id); catSel[u] = cat;
   try { history.replaceState(null, '', '#' + u + '/' + cat); } catch (e) {}
@@ -147,11 +156,11 @@ $('giveup').addEventListener('click', () => { if (!G || G.done) return; G.done =
 $('next').addEventListener('click', () => { newGame(); render(); $('q').focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && G && G.done && document.activeElement.tagName !== 'BUTTON') { newGame(); render(); $('q').focus(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.search')) $('sug').style.display = 'none'; });
-addEventListener('hashchange', () => { const [u, c] = location.hash.slice(1).split('/'); if (man.universes.some(x => x.id === u) && (u !== cur || (c && c !== cat))) go(u, c); });
+function route() { const [u, c] = location.hash.slice(1).split('/'); if (man.universes.some(x => x.id === u)) { if (u !== cur || (c && c !== cat)) go(u, c); } else home(); }
+addEventListener('hashchange', route);
 
 (async () => {
   try { man = await (await fetch('data/manifest.json')).json(); }
   catch (e) { $('grid').innerHTML = '<div class="err">Impossible de charger la liste des univers.</div>'; return; }
-  const [u, c] = location.hash.slice(1).split('/');
-  go(man.universes.some(x => x.id === u) ? u : man.universes[0].id, c);
+  route();
 })();

@@ -19,8 +19,17 @@ page.on('pageerror', e => errors.push(String(e)));
 try {
   await page.addInitScript(() => localStorage.setItem('infinidle_debug', '1'));
   await page.goto(URL_);
+  await page.waitForSelector('.card');
+  ok(await page.locator('.card').count() === man.universes.length, `Accueil : ${man.universes.length} sujets proposés`);
+  ok(await page.locator('#gamepage').isHidden() && await page.locator('#tabs').isHidden(), 'Accueil : pas de jeu affiché');
+  await page.locator('.card').nth(1).click();
   await page.waitForFunction(() => !document.getElementById('q').disabled);
-  ok(await page.locator('#tabs button').count() === man.universes.length, `${man.universes.length} univers affichés`);
+  ok(await page.locator('#homepage').isHidden() && await page.locator('#tabs button').count() === man.universes.length, 'Clic sur un sujet : page de jeu avec les onglets');
+  await page.click('#back');
+  await page.waitForSelector('.card', { state: 'visible' });
+  ok(await page.locator('#gamepage').isHidden(), 'Retour à l\'accueil depuis le jeu');
+  await page.locator('.card').first().click();
+  await page.waitForFunction(() => !document.getElementById('q').disabled);
   ok(/Données au \d\d\/\d\d\/\d{4}/.test(await page.textContent('#foot')) && /non officiel/.test(await page.textContent('#foot')), 'date des données et mention « non officiel »');
 
   // Parcours de chaque univers et catégorie : une proposition, puis une victoire.

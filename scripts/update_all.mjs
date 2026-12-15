@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { ROOT } from './lib/common.mjs';
-const ALL = { lol: ['lol', 'extras:lol'], valorant: ['valorant'], mcu: ['mcu', 'extras:mcu'], onepiece: ['onepiece', 'extras:onepiece'], naruto: ['naruto', 'extras:naruto'], hp: ['hp', 'extras:hp'], foot: ['football', 'football_wd', 'extras:foot'], pokemon: ['pokemon', 'extras:pokemon'], mha: ['mha'] };
+const ALL = { lol: ['lol', 'extras:lol'], valorant: ['valorant'], mcu: ['mcu', 'extras:mcu'], onepiece: ['onepiece', 'extras:onepiece'], naruto: ['naruto', 'extras:naruto'], hp: ['hp', 'extras:hp'], foot: ['football', 'football_wd', 'extras:foot'], pokemon: ['pokemon', 'extras:pokemon'], disney: ['disney'], mha: ['mha'] };
 const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(ALL);
 const failed = [];
 for (const u of want) for (const s of ALL[u] || []) {
