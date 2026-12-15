@@ -30,14 +30,15 @@ export async function run() {
     const affAll = clean(i.affiliation, 'Affiliation').split(/\s;\s|\s(?=[A-Z][a-z]+ (?:Agency|High|Junior)\b)/); const affCur = [...new Set(affAll.filter(x => !/formerly/i.test(x)).map(affFr).filter(Boolean))]; const aff = (affCur.length ? affCur : [...new Set(affAll.map(affFr).filter(Boolean))]).slice(0, 2);
     const occ = /Pro Hero/i.test(i.occupation || '') ? 'Héros pro' : /Student/i.test(i.occupation || '') ? 'Élève' : /Villain|Criminal|Leader|Member/i.test(i.occupation || '') ? 'Vilain' : /Teacher|Principal|Doctor|Hero Agent/i.test(i.occupation || '') ? 'Personnel' : 'Autre';
     const chap = +(clean(i.debut, 'Manga').match(/Chapter (\d+)/)?.[1]); const height = +(i.height || '').match(/(\d{2,3}) ?cm/)?.[1];
-    if (!gender || !status || !chap) { miss.push(full + ' (donnée manquante)'); continue; }
-    E.push({ n: title, aliases: [...new Set([a.name.full, rev, short(rev), a.name.native, ...(NICK[title] || []), ...aliasesOf(i)])].filter(x => x && x !== title), img: a.image?.large, fav: a.favourites, v: [gender, aff.length ? aff : ['Aucune'], occ, hair || 'Inconnu', status, chap, height || 0] });
+    const blood = (clean(i.bloodtype || '', 'Blood Type').match(/\b(AB|A|B|O)\b/) || [])[1] || 'Inconnu';
+    if (!gender || !chap) { miss.push(full + ' (donnée manquante)'); continue; }
+    E.push({ n: title, aliases: [...new Set([a.name.full, rev, short(rev), a.name.native, ...(NICK[title] || []), ...aliasesOf(i)])].filter(x => x && x !== title), img: a.image?.large, fav: a.favourites, v: [gender, aff.length ? aff : ['Aucune'], occ, hair || 'Inconnu', blood, chap, height || 0] });
   }
   const pop = popFromScores(E, x => x.fav); E.forEach((x, i) => { x.pop = pop[i]; delete x.fav; });
   console.log('  écartés :', miss.length, '—', miss.slice(0, 40).join(' | '));
   writeCategory('mha', 'perso', {
     label: 'Personnages',
-    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'aff', label: 'Affiliations', type: 'multi' }, { key: 'role', label: 'Rôle', type: 'eq' }, { key: 'cheveux', label: 'Cheveux', type: 'eq' }, { key: 'statut', label: 'Statut', type: 'eq' }, { key: 'chap', label: 'Chapitre du manga', type: 'num', fmt: 'chap' }, { key: 'taille', label: 'Taille', type: 'num', fmt: 'cm' }],
+    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'aff', label: 'Affiliations', type: 'multi' }, { key: 'role', label: 'Rôle', type: 'eq' }, { key: 'cheveux', label: 'Cheveux', type: 'eq' }, { key: 'sang', label: 'Groupe sanguin', type: 'eq' }, { key: 'chap', label: 'Chapitre du manga', type: 'num', fmt: 'chap' }, { key: 'taille', label: 'Taille', type: 'num', fmt: 'cm' }],
     note: 'Taille 0 = inconnue.',
     sources: [{ name: 'AniList (liste, genre, favoris)', url: 'https://anilist.co' }, { name: 'My Hero Academia Wiki (CC BY-SA)', url: 'https://myheroacademia.fandom.com' }], entries: E,
   });

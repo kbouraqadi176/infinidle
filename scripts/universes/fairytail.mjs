@@ -20,16 +20,16 @@ export async function run() {
     const i = await fandomInfobox(HOST, a.name.full); if (!i?.gender) { miss.push(a.name.full); continue; }
     const g = clean(i.gender, 'Gender'), gender = /^Male/i.test(g) ? 'Homme' : /^Female/i.test(g) ? 'Femme' : null;
     const hairTxt = clean(i.hair, 'Hair Color').toLowerCase(), hair = Object.entries(HAIR).sort((x, y) => y[0].length - x[0].length).find(([k]) => hairTxt.includes(k.toLowerCase()))?.[1] || 'Inconnu';
-    const st = clean(i.status, 'Status'), status = /Active|Alive/i.test(st) ? 'Vivant' : /Deceased|Dead/i.test(st) ? 'Décédé' : 'Inconnu';
+    const eyeTxt = clean(i.eyes, 'Eye Color').toLowerCase(), eyes = Object.entries(HAIR).sort((x, y) => y[0].length - x[0].length).find(([k]) => eyeTxt.includes(k.toLowerCase()))?.[1] || 'Inconnue';
     const chap = +(clean(i['manga debut'], 'Manga Debut').match(/Chapter (\d+)/i)?.[1] || (i['manga debut'] || '').match(/(\d+)/)?.[1]);
     if (!gender || !chap) continue;
-    E.push({ n: a.name.full, aliases: [a.name.native].filter(Boolean), img: a.image?.large, fav: a.favourites, v: [gender, raceOf(clean(i.race, 'Race')), hair, guildOf(clean(i.affiliation, 'Affiliation')), magicOf(clean(i.magic, 'Magic')), status, chap] });
+    E.push({ n: a.name.full, aliases: [a.name.native].filter(Boolean), img: a.image?.large, fav: a.favourites, v: [gender, raceOf(clean(i.race, 'Race')), hair, guildOf(clean(i.affiliation, 'Affiliation')), magicOf(clean(i.magic, 'Magic')), eyes, chap] });
   }
   const pop = popFromScores(E, x => x.fav); E.forEach((x, k) => { x.pop = pop[k]; delete x.fav; });
   console.log('  sans page wiki exploitable :', miss.length);
   writeCategory('fairytail', 'perso', {
     label: 'Personnages',
-    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'race', label: 'Race', type: 'eq' }, { key: 'cheveux', label: 'Cheveux', type: 'eq' }, { key: 'guilde', label: 'Guilde / camp', type: 'eq' }, { key: 'magie', label: 'Type de magie', type: 'eq' }, { key: 'statut', label: 'Statut', type: 'eq' }, { key: 'chap', label: 'Chapitre du manga', type: 'num', fmt: 'chap' }],
+    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'race', label: 'Race', type: 'eq' }, { key: 'cheveux', label: 'Cheveux', type: 'eq' }, { key: 'guilde', label: 'Guilde / camp', type: 'eq' }, { key: 'magie', label: 'Type de magie', type: 'eq' }, { key: 'yeux', label: 'Yeux', type: 'eq' }, { key: 'chap', label: 'Chapitre du manga', type: 'num', fmt: 'chap' }],
     note: 'Guilde = affiliation actuelle ; type de magie = famille de la première magie listée. Regroupements automatiques, donc approximatifs.',
     sources: [{ name: 'AniList (liste, genre, favoris, images)', url: 'https://anilist.co' }, { name: 'Fairy Tail Wiki (CC BY-SA)', url: 'https://fairytail.fandom.com', licence: 'CC BY-SA' }], entries: E,
   });

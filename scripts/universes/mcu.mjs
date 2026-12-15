@@ -19,16 +19,17 @@ export async function run() {
     const apps = Object.entries(i).filter(([k]) => /movie|tv|series|show|one-?shot/i.test(k)).map(([, v]) => v.replace(/^(Movies?|TV Series|Series|Appearances?)\s*/i, '')).join(' ; ');
     const year = yearOf(apps), nApps = apps.split(/\s;\s/).filter(Boolean).length;
     if (!year && process.env.DEBUG_YEAR) console.log('  année introuvable :', r.en, '|', apps.slice(0, 80));
-    if (!gender || !status || !year) continue;
+    const actor = clean(clean(i.actor || '', 'Actors?'), 'Portrayed by').split(/\s;\s/)[0].replace(/\s*\(.*\)/, '').replace(/\s+/g, ' ').trim() || 'Inconnu';
+    if (!gender || !year) continue;
     const wikiName = (i.name || '').replace(/\s*Real Name.*$/, '').trim(); const codenames = (i.alias || '').replace(/^Aliases\s*/i, '').split(/\s;\s|Codenames|Nicknames|Undercover Aliases|In-Universe Media/).map(x => x.trim()).filter(x => x && x.length < 24 && /^[\x20-\x7e]+$/.test(x)).slice(0, 5);
-    out.push({ n: r.fr || r.en, aliases: [...(r.fr ? [r.en] : []), wikiName, ...codenames].filter(Boolean), img: i._img, sl: +r.sl + nApps, v: [gender, [species], aff.length ? aff.slice(0, 2) : ['Aucune'], status, year, nApps] });
+    out.push({ n: r.fr || r.en, aliases: [...(r.fr ? [r.en] : []), wikiName, ...codenames].filter(Boolean), img: i._img, sl: +r.sl + nApps, v: [gender, [species], aff.length ? aff.slice(0, 2) : ['Aucune'], actor, year, nApps] });
   }
   const seen = new Set(); const E = out.filter(x => !seen.has(x.n) && seen.add(x.n));
   const pop = popFromScores(E, x => x.sl); E.forEach((x, i) => { x.pop = pop[i]; delete x.sl; });
   console.log('  pages wiki introuvables:', skipped.length);
   writeCategory('mcu', 'perso', {
     label: 'Personnages',
-    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'espece', label: 'Espèce', type: 'multi' }, { key: 'aff', label: 'Affiliations', type: 'multi' }, { key: 'statut', label: 'Statut', type: 'eq' }, { key: 'annee', label: '1re apparition', type: 'num' }, { key: 'nb', label: 'Apparitions', type: 'num' }],
+    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'espece', label: 'Espèce', type: 'multi' }, { key: 'aff', label: 'Affiliations', type: 'multi' }, { key: 'acteur', label: 'Acteur / actrice', type: 'eq' }, { key: 'annee', label: '1re apparition', type: 'num' }, { key: 'nb', label: 'Apparitions', type: 'num' }],
     note: 'Apparitions = nombre de films et séries (MCU Wiki). Statut : situation connue à la dernière apparition.',
     sources: [{ name: 'Wikidata (CC0)', url: 'https://www.wikidata.org' }, { name: 'Marvel Cinematic Universe Wiki (CC BY-SA)', url: 'https://marvelcinematicuniverse.fandom.com' }], entries: E,
   });

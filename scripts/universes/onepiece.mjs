@@ -29,13 +29,14 @@ export async function run() {
   for (const { c, a } of rows) {
     const crew = crewName(c.crew), bounty = money(c.bounty), g = G(a);
     if (!g || !c.status || (!crew && !bounty)) continue;
+    const cm = +(String(c.size || '').replace(',', '.').match(/(\d+(?:\.\d+)?)\s*cm/i)?.[1]) || 0;
     P.push({ n: display(c.name.replace(/^Monkey D Luffy$/, 'Monkey D. Luffy')), aliases: [...parts(c.name), a.name.full, a.name.native].filter(Boolean), img: a.image?.large, fav: a.favourites,
-      v: [g, crew ? [crew] : ['Aucun'], FR_TYPE(c.fruit?.type) === 'Inconnu' ? 'Aucun' : FR_TYPE(c.fruit?.type), (c.job || 'Inconnu').replace(/\s*\(.*\)/, '').trim() || 'Inconnu', /vivant/i.test(c.status) ? 'Vivant' : /d[ée]c[ée]d[ée]|mort/i.test(c.status) ? 'Décédé' : 'Inconnu', bounty] });
+      v: [g, crew ? [crew] : ['Aucun'], FR_TYPE(c.fruit?.type) === 'Inconnu' ? 'Aucun' : FR_TYPE(c.fruit?.type), (c.job || 'Inconnu').replace(/\s*\(.*\)/, '').trim() || 'Inconnu', cm, bounty] });
   }
   const pp = popFromScores(P, x => x.fav); P.forEach((x, i) => { x.pop = pp[i]; delete x.fav; });
   writeCategory('onepiece', 'perso', {
     label: 'Personnages',
-    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'crew', label: 'Équipage / camp', type: 'multi' }, { key: 'fruit', label: 'Fruit du démon', type: 'eq', groups: { 'Zoan mythique': 'Zoan', 'Zoan antique': 'Zoan', Zoan: 'Zoan' } }, { key: 'poste', label: 'Poste', type: 'eq' }, { key: 'statut', label: 'Statut', type: 'eq' }, { key: 'prime', label: 'Prime', type: 'num', fmt: 'prime' }],
+    cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'crew', label: 'Équipage / camp', type: 'multi' }, { key: 'fruit', label: 'Fruit du démon', type: 'eq', groups: { 'Zoan mythique': 'Zoan', 'Zoan antique': 'Zoan', Zoan: 'Zoan' } }, { key: 'poste', label: 'Poste', type: 'eq' }, { key: 'taille', label: 'Taille', type: 'num', fmt: 'cm' }, { key: 'prime', label: 'Prime', type: 'num', fmt: 'prime' }],
     note: 'Fruit en orange : même famille (Zoan, Zoan mythique, Zoan antique). Prime : dernière connue (0 = aucune).',
     sources: [{ name: 'API One Piece (api-onepiece.com)', url: 'https://api-onepiece.com' }, { name: 'AniList (genre, favoris)', url: 'https://anilist.co' }], entries: P,
   });
@@ -46,12 +47,12 @@ export async function run() {
     const o = (owner.get(f.id) || [])[0]; if (!o) continue;
     const crew = crewName(o.c.crew);
     F.push({ n: f.roman_name || f.name, aliases: [f.name], fav: o.a?.favourites || 0,
-      v: [FR_TYPE(f.type), crew ? [crew] : ['Aucun'], G(o.a) || 'Inconnu', /vivant/i.test(o.c.status || '') ? 'Vivant' : /d[ée]c[ée]d[ée]|mort/i.test(o.c.status || '') ? 'Décédé' : 'Inconnu', money(o.c.bounty)] });
+      v: [FR_TYPE(f.type), crew ? [crew] : ['Aucun'], G(o.a) || 'Inconnu', (o.c.job || 'Inconnu').replace(/\s*\(.*\)/, '').trim() || 'Inconnu', money(o.c.bounty)] });
   }
   const fp = popFromScores(F, x => x.fav); F.forEach((x, i) => { x.pop = fp[i]; delete x.fav; });
   writeCategory('onepiece', 'fruits', {
     label: 'Fruits du démon',
-    cols: [{ key: 'type', label: 'Type', type: 'eq', groups: { 'Zoan mythique': 'Zoan', 'Zoan antique': 'Zoan', Zoan: 'Zoan' } }, { key: 'camp', label: 'Camp du possesseur', type: 'multi' }, { key: 'genre', label: 'Genre du possesseur', type: 'eq' }, { key: 'statut', label: 'Possesseur', type: 'eq' }, { key: 'prime', label: 'Prime du possesseur', type: 'num', fmt: 'prime' }],
+    cols: [{ key: 'type', label: 'Type', type: 'eq', groups: { 'Zoan mythique': 'Zoan', 'Zoan antique': 'Zoan', Zoan: 'Zoan' } }, { key: 'camp', label: 'Camp du possesseur', type: 'multi' }, { key: 'genre', label: 'Genre du possesseur', type: 'eq' }, { key: 'poste', label: 'Poste du possesseur', type: 'eq' }, { key: 'prime', label: 'Prime du possesseur', type: 'num', fmt: 'prime' }],
     note: 'Seuls les fruits dont on connaît un possesseur sont retenus.',
     sources: [{ name: 'API One Piece (api-onepiece.com)', url: 'https://api-onepiece.com' }], entries: F,
   });
@@ -62,12 +63,12 @@ export async function run() {
     const cp = capt.get(cr.id) || { c: {}, a: null }, tot = money(cr.total_prime), nb = +cr.number;
     if (!nb || !tot) continue;
     C.push({ n: crewName(cr), aliases: [cr.name, cr.roman_name].filter(Boolean), fav: cp.a?.favourites || 0,
-      v: [cr.is_yonko ? 'Oui' : 'Non', /actif/i.test(cr.status || '') ? 'Actif' : /dissous/i.test(cr.status || '') ? 'Dissous' : 'Inconnu', G(cp.a) || 'Inconnu', FR_TYPE(cp.c.fruit?.type) === 'Inconnu' ? 'Aucun' : FR_TYPE(cp.c.fruit?.type), nb, tot] });
+      v: [cr.is_yonko ? 'Oui' : 'Non', G(cp.a) || 'Inconnu', FR_TYPE(cp.c.fruit?.type) === 'Inconnu' ? 'Aucun' : FR_TYPE(cp.c.fruit?.type), nb, tot] });
   }
-  const cp2 = popFromScores(C, x => x.v[5]); C.forEach((x, i) => { x.pop = cp2[i]; delete x.fav; });
+  const cp2 = popFromScores(C, x => x.v[4]); C.forEach((x, i) => { x.pop = cp2[i]; delete x.fav; });
   writeCategory('onepiece', 'equipages', {
     label: 'Équipages',
-    cols: [{ key: 'yonko', label: 'Yonko', type: 'eq' }, { key: 'statut', label: 'Statut', type: 'eq' }, { key: 'genre', label: 'Genre du capitaine', type: 'eq' }, { key: 'fruit', label: 'Fruit du capitaine', type: 'eq', groups: { 'Zoan mythique': 'Zoan', 'Zoan antique': 'Zoan', Zoan: 'Zoan' } }, { key: 'membres', label: 'Membres', type: 'num' }, { key: 'prime', label: 'Prime totale', type: 'num', fmt: 'prime' }],
+    cols: [{ key: 'yonko', label: 'Yonko', type: 'eq' }, { key: 'genre', label: 'Genre du capitaine', type: 'eq' }, { key: 'fruit', label: 'Fruit du capitaine', type: 'eq', groups: { 'Zoan mythique': 'Zoan', 'Zoan antique': 'Zoan', Zoan: 'Zoan' } }, { key: 'membres', label: 'Membres', type: 'num' }, { key: 'prime', label: 'Prime totale', type: 'num', fmt: 'prime' }],
     sources: [{ name: 'API One Piece (api-onepiece.com)', url: 'https://api-onepiece.com' }], entries: C,
   });
 }

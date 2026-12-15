@@ -53,7 +53,7 @@
     {
      "id": "perso",
      "label": "Personnages",
-     "count": 263,
+     "count": 275,
      "updated": "2026-12-15"
     },
     {
@@ -320,6 +320,19 @@
      "id": "perso",
      "label": "Personnages",
      "count": 206,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "dragonball",
+   "label": "Dragon Ball",
+   "acc": "#f7931e",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 302,
      "updated": "2026-12-15"
     }
    ]

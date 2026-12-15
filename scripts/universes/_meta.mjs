@@ -17,5 +17,6 @@ export const UNIVERSES = [
   { id: 'labyrinthe', label: 'Le Labyrinthe', acc: '#9aa57a', cats: ['perso'] },
   { id: 'youtubeurs', label: 'Youtubeurs français', acc: '#ff3b3b', cats: ['createurs'] },
   { id: 'fairytail', label: 'Fairy Tail', acc: '#e8553d', cats: ['perso'] },
+  { id: 'dragonball', label: 'Dragon Ball', acc: '#f7931e', cats: ['perso'] },
   { id: 'mha', label: 'My Hero Academia', acc: '#2fbf9b', cats: ['perso'] },
 ];
