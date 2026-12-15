@@ -38,8 +38,9 @@ export async function get(url, opts = {}) {
       if (r.status === 429 || r.status >= 500) { err = new Error(`HTTP ${r.status} ${url}`); await sleep(2000 * (a + 1) ** 2); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
       const t = await r.text();
+      const val = json ? JSON.parse(t) : t; // on ne garde en cache qu'une réponse lisible
       fs.writeFileSync(file, t);
-      return json ? JSON.parse(t) : t;
+      return val;
     } catch (e) { err = e; if (/HTTP 4/.test(e.message)) throw e; await sleep(1500 * (a + 1)); }
   }
   throw err;

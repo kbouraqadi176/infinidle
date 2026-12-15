@@ -6,7 +6,7 @@ export const UNIVERSES = [
   { id: 'onepiece', label: 'One Piece', acc: '#f2a516', cats: ['perso', 'fruits', 'equipages', 'arcs'] },
   { id: 'naruto', label: 'Naruto', acc: '#f47b20', cats: ['perso', 'biju', 'clans', 'techniques'] },
   { id: 'hp', label: 'Harry Potter', acc: '#c9a227', cats: ['perso', 'sorts', 'potions'] },
-  { id: 'foot', label: 'Football', acc: '#27b36b', cats: ['joueurs', 'legendes', 'coachs', 'clubs', 'selections'] },
+  { id: 'foot', label: 'Football', acc: '#27b36b', cats: ['joueurs', 'clubs', 'selections'] },
   { id: 'pokemon', label: 'Pokémon', acc: '#ffcb05', cats: ['pokemon', 'attaques', 'talents'] },
   { id: 'disney', label: 'Disney, Pixar & DreamWorks', acc: '#4f8cff', cats: ['perso', 'films'] },
   { id: 'heroes', label: 'Super-héros (Marvel & DC)', acc: '#3b6fe0', cats: ['perso'] },
@@ -16,5 +16,6 @@ export const UNIVERSES = [
   { id: 'malcolm', label: 'Malcolm', acc: '#e4572e', cats: ['perso'] },
   { id: 'labyrinthe', label: 'Le Labyrinthe', acc: '#9aa57a', cats: ['perso'] },
   { id: 'youtubeurs', label: 'Youtubeurs français', acc: '#ff3b3b', cats: ['createurs'] },
+  { id: 'fairytail', label: 'Fairy Tail', acc: '#e8553d', cats: ['perso'] },
   { id: 'mha', label: 'My Hero Academia', acc: '#2fbf9b', cats: ['perso'] },
 ];
