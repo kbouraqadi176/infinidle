@@ -215,19 +215,19 @@
   },
   {
    "id": "disney",
-   "label": "Disney",
+   "label": "Disney, Pixar & DreamWorks",
    "acc": "#4f8cff",
    "cats": [
     {
      "id": "perso",
      "label": "Personnages",
-     "count": 175,
+     "count": 210,
      "updated": "2026-12-15"
     },
     {
      "id": "films",
      "label": "Films",
-     "count": 96,
+     "count": 135,
      "updated": "2026-12-15"
     }
    ]
@@ -253,7 +253,7 @@
     {
      "id": "jeux",
      "label": "Jeux vidéo",
-     "count": 554,
+     "count": 269,
      "updated": "2026-12-15"
     }
    ]
