@@ -23,7 +23,7 @@ export async function run() {
     universe: 'youtubeurs', id: 'createurs', label: 'Créateurs', host: 'fr.wikipedia.org', hint: 'youtubeur',
     rows: R,
     cols: [
-      { key: 'type', label: 'Contenu', type: 'eq' }, { key: 'abos', label: 'Abonnés (YouTube)', type: 'ord', order: ABO }, { key: 'debut', label: 'Début de la chaîne', type: 'ord', order: DEB },
+      { key: 'type', label: 'Contenu', type: 'eq', groups: Object.fromEntries([...['Divertissement / Gaming', 'Gaming', 'Gaming / Streaming', 'Streaming / Esport', 'Humour / Gaming', 'Aventure / Divertissement'].map(k => [k, 'Gaming et divertissement']), ...['Humour', 'Humour / Musique', 'Humour / Challenges', 'Humour (sketchs)', 'Humour / Cinéma', 'Humour / Culture geek'].map(k => [k, 'Humour']), ...['Science', 'Tech / Science', 'Vulgarisation / Mentalisme', 'Histoire', 'Actualité'].map(k => [k, 'Savoir et actualité']), ...['Lifestyle', 'Lifestyle / Beauté', 'Cuisine', 'Sport'].map(k => [k, 'Lifestyle et sport'])]) }, { key: 'abos', label: 'Abonnés (YouTube)', type: 'ord', order: ABO }, { key: 'debut', label: 'Début de la chaîne', type: 'ord', order: DEB },
       { key: 'sexe', label: 'Sexe', type: 'eq' }, { key: 'format', label: 'Format', type: 'eq' }, { key: 'plateforme', label: 'Plateforme principale', type: 'eq' },
     ],
     note: "Saisie manuelle : les abonnés sont donnés en paliers approximatifs (les chiffres exacts changent chaque jour), le début de la chaîne par période. Liste limitée à des créateurs très connus.",

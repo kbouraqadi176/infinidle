@@ -5,8 +5,22 @@ import path from 'node:path';
 import { OUT, norm } from './lib/common.mjs';
 import { UNIVERSES } from './universes/_meta.mjs';
 
+// Colonnes retirées parce qu'elles ne donnent presque aucun indice (valeur quasi unique, quasi toujours inconnue ou toujours différente).
+// Appliqué ici pour que la suppression survive à chaque régénération des données.
+const DROP = {
+  'lol/objets': ['evolue'], 'valorant/armes': ['sil'], 'valorant/cartes': ['sites'], 'mcu/perso': ['acteur'], 'mcu/oeuvres': ['real'],
+  'naruto/perso': ['kg'], 'naruto/clans': ['kg'], 'naruto/techniques': ['anime'], 'hp/sorts': ['lumiere'], 'hp/potions': ['inv', 'effet'],
+  'onepiece/equipages': ['genre', 'fruit'], 'onepiece/fruits': ['genre', 'prime'], 'foot/joueurs': ['bdo'], 'pokemon/pokemon': ['statut'],
+  'dragonball/perso': ['taille', 'poids'], 'youtubeurs/createurs': ['format', 'plateforme'], 'mha/perso': ['sang'],
+};
+function dropCols(d) {
+  const keys = DROP[d.universe + '/' + d.id]; if (!keys) return;
+  const idx = new Set(d.cols.map((c, i) => keys.includes(c.key) ? i : -1).filter(i => i >= 0)); if (!idx.size) return;
+  d.cols = d.cols.filter((_, i) => !idx.has(i)); for (const e of d.entries) e.v = e.v.filter((_, i) => !idx.has(i));
+}
 const clean = s => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s;
 function finalize(d) {
+  dropCols(d);
   d.entries = d.entries.filter(e => norm(clean(e.n)));
   for (const e of d.entries) { e.n = clean(e.n); e.v = e.v.map(v => Array.isArray(v) ? [...new Set(v.map(clean))] : clean(v)); }
   // libellés : on garde l'orthographe la plus fréquente parmi celles qui se normalisent pareil
