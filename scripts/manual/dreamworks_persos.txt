@@ -1,0 +1,35 @@
+Shrek||H|f|M|2001|Shrek
+Âne|Donkey;L'Âne|C|a|M|2001|Shrek
+Princesse Fiona|Fiona|P|f|F|2001|Shrek
+Lord Farquaad|Farquaad|V|h|M|2001|Shrek
+Chat Potté|Puss in Boots|H|a|M|2004|Shrek 2
+Fée Marraine|Fairy Godmother|V|h|F|2004|Shrek 2
+Prince Charmant|Prince Charming|V|h|M|2004|Shrek 2
+Po|Po le panda|H|a|M|2008|Kung Fu Panda
+Maître Shifu|Shifu|S|a|M|2008|Kung Fu Panda
+Tigresse|Tigress|C|a|F|2008|Kung Fu Panda
+Tai Lung||V|a|M|2008|Kung Fu Panda
+Maître Oogway|Oogway|S|a|M|2008|Kung Fu Panda
+Lord Shen|Shen|V|a|M|2011|Kung Fu Panda 2
+Alex le lion|Alex|H|a|M|2005|Madagascar
+Marty le zèbre|Marty|C|a|M|2005|Madagascar
+Melman|Melman la girafe|C|a|M|2005|Madagascar
+Gloria|Gloria l'hippopotame|C|a|F|2005|Madagascar
+Roi Julien|King Julien|C|a|M|2005|Madagascar
+Skipper||C|a|M|2005|Madagascar
+Harold|Harold Haddock;Hiccup|H|h|M|2010|Dragons
+Krokmou|Toothless|C|f|M|2010|Dragons
+Astrid||H|h|F|2010|Dragons
+Stoïk|Stoick|S|h|M|2010|Dragons
+Megamind||H|e|M|2010|Megamind
+Metro Man|Metro Man|S|h|M|2010|Megamind
+Grug|Grug Crood|H|h|M|2013|Les Croods
+Eep|Eep Crood|H|h|F|2013|Les Croods
+Poppy||P|f|F|2016|Trolls
+Branche|Branch|H|f|M|2016|Trolls
+Baby Boss|Boss Baby|H|h|M|2017|Baby Boss
+Z||H|a|M|1998|Fourmiz
+Ginger||H|a|F|2000|Chicken Run
+Moïse|Moses|H|h|M|1998|Le Prince d'Égypte
+Spirit||H|a|M|2002|Spirit, l'étalon des plaines
+Monsieur Loup|Mr. Wolf|H|a|M|2022|Les Gentils

@@ -8,7 +8,7 @@ export const UNIVERSES = [
   { id: 'hp', label: 'Harry Potter', acc: '#c9a227', cats: ['perso', 'sorts', 'potions'] },
   { id: 'foot', label: 'Football', acc: '#27b36b', cats: ['joueurs', 'legendes', 'coachs', 'clubs', 'selections'] },
   { id: 'pokemon', label: 'Pokémon', acc: '#ffcb05', cats: ['pokemon', 'attaques', 'talents'] },
-  { id: 'disney', label: 'Disney', acc: '#4f8cff', cats: ['perso', 'films'] },
+  { id: 'disney', label: 'Disney, Pixar & DreamWorks', acc: '#4f8cff', cats: ['perso', 'films'] },
   { id: 'heroes', label: 'Super-héros (Marvel & DC)', acc: '#3b6fe0', cats: ['perso'] },
   { id: 'jeux', label: 'Jeux vidéo', acc: '#8b5cf6', cats: ['jeux'] },
   { id: 'simpsons', label: 'Les Simpson', acc: '#f9d71c', cats: ['perso'] },
