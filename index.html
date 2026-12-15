@@ -13,12 +13,21 @@
 <body>
 <header>
  <div class="wrap">
-  <div class="top"><h1>Infini<span>dle</span></h1><p class="tag">Devine le personnage. Puis le suivant. À l'infini.</p></div>
+  <div class="top"><h1><a href="#" id="logo">Infini<span>dle</span></a></h1><p class="tag">Devine le personnage. Puis le suivant. À l'infini.</p></div>
   <nav id="tabs" role="tablist" aria-label="Univers"></nav>
  </div>
 </header>
-<main>
+<main id="homepage" hidden>
  <div class="wrap">
+  <h2 class="homeh">Choisis ton sujet</h2>
+  <p class="homep">Devine le personnage, puis le suivant, à l'infini. Un univers, une catégorie, trois niveaux de difficulté.</p>
+  <div id="cards"></div>
+  <footer><p>Projet de fan non officiel, sans lien avec les ayants droit.</p></footer>
+ </div>
+</main>
+<main id="gamepage" hidden>
+ <div class="wrap">
+  <p class="back"><a href="#" id="back">← Tous les sujets</a></p>
   <div class="filters">
    <div id="cats" aria-label="Catégories"></div>
    <div id="imgtoggle" hidden><button id="imgbtn" class="btn" aria-pressed="false">Afficher les images</button></div>

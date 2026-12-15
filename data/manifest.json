@@ -214,6 +214,25 @@
    ]
   },
   {
+   "id": "disney",
+   "label": "Disney",
+   "acc": "#4f8cff",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 450,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "films",
+     "label": "Films",
+     "count": 96,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
    "id": "mha",
    "label": "My Hero Academia",
    "acc": "#2fbf9b",
