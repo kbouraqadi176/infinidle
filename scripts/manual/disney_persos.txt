@@ -1,0 +1,175 @@
+Mickey Mouse|Mickey|H|a|M|1928|Mickey Mouse
+Minnie Mouse|Minnie|C|a|F|1928|Mickey Mouse
+Donald Duck|Donald|H|a|M|1934|Mickey Mouse
+Dingo|Goofy|C|a|M|1932|Mickey Mouse
+Pluto||C|a|M|1930|Mickey Mouse
+Daisy Duck|Daisy|C|a|F|1940|Mickey Mouse
+Picsou|Scrooge McDuck|S|a|M|1947|La Bande à Picsou
+Chip|Tic|C|a|M|1943|Mickey Mouse
+Dale|Tac|C|a|M|1943|Mickey Mouse
+Blanche-Neige|Snow White|P|h|F|1937|Blanche-Neige et les Sept Nains
+Reine Grimhilde|Evil Queen;La Méchante Reine|V|h|F|1937|Blanche-Neige et les Sept Nains
+Pinocchio||H|f|M|1940|Pinocchio
+Jiminy Cricket|Jiminy|C|a|M|1940|Pinocchio
+Dumbo||H|a|M|1941|Dumbo
+Bambi||H|a|M|1942|Bambi
+Cendrillon|Cinderella|P|h|F|1950|Cendrillon
+Lady Trémaine|Belle-mère;Lady Tremaine|V|h|F|1950|Cendrillon
+Alice||H|h|F|1951|Alice au pays des merveilles
+Reine de Cœur|Queen of Hearts|V|h|F|1951|Alice au pays des merveilles
+Chat du Cheshire|Cheshire Cat|S|a|M|1951|Alice au pays des merveilles
+Chapelier fou|Mad Hatter|S|h|M|1951|Alice au pays des merveilles
+Peter Pan||H|h|M|1953|Peter Pan
+Wendy||H|h|F|1953|Peter Pan
+Capitaine Crochet|Captain Hook|V|h|M|1953|Peter Pan
+Fée Clochette|Tinker Bell;Clochette|C|f|F|1953|Peter Pan
+Lady||H|a|F|1955|La Belle et le Clochard
+Le Clochard|Tramp|H|a|M|1955|La Belle et le Clochard
+Aurore|Aurora;Belle au bois dormant|P|h|F|1959|La Belle au bois dormant
+Maléfique|Maleficent|V|f|F|1959|La Belle au bois dormant
+Prince Philippe|Prince Phillip|H|h|M|1959|La Belle au bois dormant
+Cruella d'Enfer|Cruella de Vil|V|h|F|1961|Les 101 Dalmatiens
+Pongo||H|a|M|1961|Les 101 Dalmatiens
+Merlin||S|h|M|1963|Merlin l'Enchanteur
+Mary Poppins||H|h|F|1964|Mary Poppins
+Mowgli||H|h|M|1967|Le Livre de la jungle
+Baloo||C|a|M|1967|Le Livre de la jungle
+Bagheera||C|a|M|1967|Le Livre de la jungle
+Shere Khan||V|a|M|1967|Le Livre de la jungle
+Kaa||V|a|M|1967|Le Livre de la jungle
+Roi Louie|King Louie|S|a|M|1967|Le Livre de la jungle
+Thomas O'Malley|O'Malley|H|a|M|1970|Les Aristochats
+Duchesse|Duchess|H|a|F|1970|Les Aristochats
+Robin des Bois|Robin Hood|H|a|M|1973|Robin des Bois
+Prince Jean|Prince John|V|a|M|1973|Robin des Bois
+Winnie l'ourson|Winnie the Pooh;Winnie|H|a|M|1966|Winnie l'ourson
+Tigrou|Tigger;Tigger (Winnie)|C|a|M|1968|Winnie l'ourson
+Porcinet|Piglet|C|a|M|1968|Winnie l'ourson
+Bourriquet|Eeyore|C|a|M|1966|Winnie l'ourson
+Bernard|Bernard et Bianca|H|a|M|1977|Les Aventures de Bernard et Bianca
+Bianca||H|a|F|1977|Les Aventures de Bernard et Bianca
+Basil de Baker Street|Basil|H|a|M|1986|Basil, détective privé
+Oliver||H|a|M|1988|Oliver et Compagnie
+Roger Rabbit||H|a|M|1988|Qui veut la peau de Roger Rabbit
+Jessica Rabbit||S|h|F|1988|Qui veut la peau de Roger Rabbit
+Ariel||P|f|F|1989|La Petite Sirène
+Prince Eric|Eric|H|h|M|1989|La Petite Sirène
+Ursula||V|f|F|1989|La Petite Sirène
+Polochon|Flounder|C|a|M|1989|La Petite Sirène
+Sébastien|Sebastian|C|a|M|1989|La Petite Sirène
+Belle||P|h|F|1991|La Belle et la Bête
+La Bête|Beast;Prince Adam|H|h|M|1991|La Belle et la Bête
+Gaston||V|h|M|1991|La Belle et la Bête
+Lumière|Lumiere|C|o|M|1991|La Belle et la Bête
+Big Ben|Cogsworth|C|o|M|1991|La Belle et la Bête
+Mme Samovar|Mrs Potts|C|o|F|1991|La Belle et la Bête
+Aladdin||H|h|M|1992|Aladdin
+Jasmine||P|h|F|1992|Aladdin
+Génie|Genie|C|f|M|1992|Aladdin
+Jafar||V|h|M|1992|Aladdin
+Abu||C|a|M|1992|Aladdin
+Iago||V|a|M|1992|Aladdin
+Jack Skellington|Jack|H|f|M|1993|L'Étrange Noël de Mr. Jack
+Simba||H|a|M|1994|Le Roi lion
+Nala||H|a|F|1994|Le Roi lion
+Mufasa||S|a|M|1994|Le Roi lion
+Scar||V|a|M|1994|Le Roi lion
+Timon||C|a|M|1994|Le Roi lion
+Pumbaa||C|a|M|1994|Le Roi lion
+Rafiki||S|a|M|1994|Le Roi lion
+Zazu||C|a|M|1994|Le Roi lion
+Pocahontas||P|h|F|1995|Pocahontas
+John Smith||H|h|M|1995|Pocahontas
+Quasimodo||H|h|M|1996|Le Bossu de Notre-Dame
+Esmeralda||H|h|F|1996|Le Bossu de Notre-Dame
+Frollo|Claude Frollo|V|h|M|1996|Le Bossu de Notre-Dame
+Hercule|Hercules|H|f|M|1997|Hercule
+Mégara|Meg|H|h|F|1997|Hercule
+Hadès|Hades|V|f|M|1997|Hercule
+Mulan||P|h|F|1998|Mulan
+Mushu||C|f|M|1998|Mulan
+Shang|Li Shang|H|h|M|1998|Mulan
+Tarzan||H|h|M|1999|Tarzan
+Jane Porter|Jane|H|h|F|1999|Tarzan
+Kuzco||H|h|M|2000|Kuzco, l'empereur mégalo
+Pacha||C|h|M|2000|Kuzco, l'empereur mégalo
+Yzma||V|h|F|2000|Kuzco, l'empereur mégalo
+Kronk||V|h|M|2000|Kuzco, l'empereur mégalo
+Milo Thatch|Milo|H|h|M|2001|Atlantide, l'empire perdu
+Kida||P|h|F|2001|Atlantide, l'empire perdu
+Lilo||H|h|F|2002|Lilo & Stitch
+Stitch||H|e|M|2002|Lilo & Stitch
+Nani||S|h|F|2002|Lilo & Stitch
+Jumba||S|e|M|2002|Lilo & Stitch
+Jim Hawkins||H|h|M|2002|La Planète au trésor
+Long John Silver||V|h|M|2002|La Planète au trésor
+Kenai||H|h|M|2003|Frère des ours
+Tiana||P|h|F|2009|La Princesse et la Grenouille
+Prince Naveen|Naveen|H|h|M|2009|La Princesse et la Grenouille
+Docteur Facilier|Dr Facilier|V|h|M|2009|La Princesse et la Grenouille
+Raiponce|Rapunzel|P|h|F|2010|Raiponce
+Flynn Rider|Eugene Fitzherbert|H|h|M|2010|Raiponce
+Mère Gothel|Gothel|V|h|F|2010|Raiponce
+Pascal||C|a|M|2010|Raiponce
+Maximus||C|a|M|2010|Raiponce
+Mérida|Merida|P|h|F|2012|Rebelle
+Elsa||P|h|F|2013|La Reine des neiges
+Anna||P|h|F|2013|La Reine des neiges
+Olaf||C|f|M|2013|La Reine des neiges
+Kristoff||H|h|M|2013|La Reine des neiges
+Sven||C|a|M|2013|La Reine des neiges
+Hans||V|h|M|2013|La Reine des neiges
+Hiro Hamada|Hiro|H|h|M|2014|Les Nouveaux Héros
+Baymax||C|o|M|2014|Les Nouveaux Héros
+Judy Hopps|Judy|H|a|F|2016|Zootopie
+Nick Wilde|Nick|H|a|M|2016|Zootopie
+Vaiana|Moana|P|h|F|2016|Vaiana, la légende du bout du monde
+Maui||S|f|M|2016|Vaiana, la légende du bout du monde
+Mirabel||H|h|F|2021|Encanto : La Fantastique Famille Madrigal
+Raya||P|h|F|2021|Raya et le Dernier Dragon
+Sisu||C|f|F|2021|Raya et le Dernier Dragon
+Asha||H|h|F|2023|Wish : Asha et la bonne étoile
+Wreck-It Ralph|Ralph|H|h|M|2012|Les Mondes de Ralph
+Vanellope von Schweetz|Vanellope|H|h|F|2012|Les Mondes de Ralph
+Woody||H|o|M|1995|Toy Story
+Buzz l'Éclair|Buzz Lightyear;Buzz|H|o|M|1995|Toy Story
+Rex||C|o|M|1995|Toy Story
+Jessie||C|o|F|1999|Toy Story
+Lotso||V|o|M|2010|Toy Story
+Nemo||H|a|M|2003|Le Monde de Nemo
+Dory||C|a|F|2003|Le Monde de Nemo
+Marin|Marlin|H|a|M|2003|Le Monde de Nemo
+Bob Razowski|Mike Wazowski|C|f|M|2001|Monstres & Cie
+Sulli|Sulley|H|f|M|2001|Monstres & Cie
+Boo||S|h|F|2001|Monstres & Cie
+Flash McQueen|Lightning McQueen|H|o|M|2006|Cars
+Martin|Mater|C|o|M|2006|Cars
+Mr Indestructible|Bob Parr;Mr Incredible|H|h|M|2004|Les Indestructibles
+Elastigirl|Hélène Parr|H|h|F|2004|Les Indestructibles
+Violette Parr|Violet|H|h|F|2004|Les Indestructibles
+Flèche|Dash;Dash Parr|H|h|M|2004|Les Indestructibles
+Syndrome|Syndrome|V|h|M|2004|Les Indestructibles
+Edna Mode|Edna|S|h|F|2004|Les Indestructibles
+Rémy|Remy|H|a|M|2007|Ratatouille
+Linguini||H|h|M|2007|Ratatouille
+Anton Ego||V|h|M|2007|Ratatouille
+WALL-E||H|o|M|2008|WALL-E
+EVE|Eve|H|o|F|2008|WALL-E
+Carl Fredricksen|Carl|H|h|M|2009|Là-haut
+Russell||C|h|M|2009|Là-haut
+Dug||C|a|M|2009|Là-haut
+Joie|Joy|H|f|F|2015|Vice-versa
+Tristesse|Sadness|C|f|F|2015|Vice-versa
+Colère|Anger|C|f|M|2015|Vice-versa
+Peur|Fear|C|f|M|2015|Vice-versa
+Dégoût|Disgust|C|f|F|2015|Vice-versa
+Miguel||H|h|M|2017|Coco
+Héctor|Hector|C|h|M|2017|Coco
+Ian Lightfoot|Ian|H|f|M|2020|En avant
+Joe Gardner|Joe|H|h|M|2020|Soul
+Luca||H|f|M|2021|Luca
+Alberto||C|f|M|2021|Luca
+Mei Lee|Mei|H|h|F|2022|Alerte rouge
+Jack Sparrow|Capitaine Jack Sparrow|H|h|M|2003|Pirates des Caraïbes
+Barbossa|Hector Barbossa|V|h|M|2003|Pirates des Caraïbes
+Davy Jones||V|f|M|2006|Pirates des Caraïbes

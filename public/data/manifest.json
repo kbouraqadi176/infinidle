@@ -221,13 +221,104 @@
     {
      "id": "perso",
      "label": "Personnages",
-     "count": 450,
+     "count": 175,
      "updated": "2026-12-15"
     },
     {
      "id": "films",
      "label": "Films",
      "count": 96,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "label": "Super-héros (Marvel & DC)",
+   "acc": "#3b6fe0",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Super-héros",
+     "count": 438,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "jeux",
+   "label": "Jeux vidéo",
+   "acc": "#8b5cf6",
+   "cats": [
+    {
+     "id": "jeux",
+     "label": "Jeux vidéo",
+     "count": 554,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "simpsons",
+   "label": "Les Simpson",
+   "acc": "#f9d71c",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 73,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "rickmorty",
+   "label": "Rick et Morty",
+   "acc": "#97ce4c",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 99,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "malcolm",
+   "label": "Malcolm",
+   "acc": "#e4572e",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 13,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "labyrinthe",
+   "label": "Le Labyrinthe",
+   "acc": "#9aa57a",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 15,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "youtubeurs",
+   "label": "Youtubeurs français",
+   "acc": "#ff3b3b",
+   "cats": [
+    {
+     "id": "createurs",
+     "label": "Créateurs",
+     "count": 32,
      "updated": "2026-12-15"
     }
    ]

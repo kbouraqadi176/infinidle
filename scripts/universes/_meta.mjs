@@ -9,5 +9,12 @@ export const UNIVERSES = [
   { id: 'foot', label: 'Football', acc: '#27b36b', cats: ['joueurs', 'legendes', 'coachs', 'clubs', 'selections'] },
   { id: 'pokemon', label: 'Pokémon', acc: '#ffcb05', cats: ['pokemon', 'attaques', 'talents'] },
   { id: 'disney', label: 'Disney', acc: '#4f8cff', cats: ['perso', 'films'] },
+  { id: 'heroes', label: 'Super-héros (Marvel & DC)', acc: '#3b6fe0', cats: ['perso'] },
+  { id: 'jeux', label: 'Jeux vidéo', acc: '#8b5cf6', cats: ['jeux'] },
+  { id: 'simpsons', label: 'Les Simpson', acc: '#f9d71c', cats: ['perso'] },
+  { id: 'rickmorty', label: 'Rick et Morty', acc: '#97ce4c', cats: ['perso'] },
+  { id: 'malcolm', label: 'Malcolm', acc: '#e4572e', cats: ['perso'] },
+  { id: 'labyrinthe', label: 'Le Labyrinthe', acc: '#9aa57a', cats: ['perso'] },
+  { id: 'youtubeurs', label: 'Youtubeurs français', acc: '#ff3b3b', cats: ['createurs'] },
   { id: 'mha', label: 'My Hero Academia', acc: '#2fbf9b', cats: ['perso'] },
 ];
