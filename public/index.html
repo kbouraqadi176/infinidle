@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinidle</title>
+<meta name="description" content="Jeu de devinettes en mode infini, inspiré de LoLdle et Wordle : plusieurs univers, plusieurs catégories, trois niveaux de difficulté. Projet de fan non officiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><h1>Infini<span>dle</span></h1><p class="tag">Devine le personnage. Puis le suivant. À l'infini.</p></div>
+  <nav id="tabs" role="tablist" aria-label="Univers"></nav>
+ </div>
+</header>
+<main>
+ <div class="wrap">
+  <div class="filters">
+   <div id="cats" aria-label="Catégories"></div>
+   <div id="imgtoggle" hidden><button id="imgbtn" class="btn" aria-pressed="false">Afficher les images</button></div>
+   <div id="diff" role="group" aria-label="Difficulté"></div>
+  </div>
+  <div class="bar">
+   <div>
+    <div class="search"><input id="q" autocomplete="off" placeholder="Chargement…" aria-label="Proposer un nom" disabled><div id="sug" role="listbox"></div></div>
+    <div class="actions"><button class="btn" id="giveup">Abandonner</button><button class="btn main" id="next" hidden>Suivant</button></div>
+    <p class="info" id="info"></p>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div id="win" role="status"><div class="ttl" id="wint"></div><p id="winp"></p></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--part)"></i>Partiel</span><span><i style="background:var(--no)"></i>Faux</span><span>▲ ▼ plus grand / plus petit</span></div>
+  <div class="scroll"><div class="grid" id="grid"></div></div>
+  <footer>
+   <p id="foot"></p>
+   <details><summary>À propos et sources des données</summary><div id="about"></div></details>
+  </footer>
+ </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

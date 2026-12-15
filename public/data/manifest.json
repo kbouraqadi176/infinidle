@@ -1,0 +1,230 @@
+{
+ "generated": "2026-12-15",
+ "universes": [
+  {
+   "id": "lol",
+   "label": "League of Legends",
+   "acc": "#c8aa6e",
+   "cats": [
+    {
+     "id": "champ",
+     "label": "Champions",
+     "count": 173,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "objets",
+     "label": "Objets",
+     "count": 222,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "valorant",
+   "label": "Valorant",
+   "acc": "#ff4655",
+   "cats": [
+    {
+     "id": "agents",
+     "label": "Agents",
+     "count": 30,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "armes",
+     "label": "Armes",
+     "count": 20,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "cartes",
+     "label": "Cartes",
+     "count": 13,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "mcu",
+   "label": "Marvel (MCU)",
+   "acc": "#e23636",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 263,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "oeuvres",
+     "label": "Films et séries",
+     "count": 48,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "onepiece",
+   "label": "One Piece",
+   "acc": "#f2a516",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 282,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "fruits",
+     "label": "Fruits du démon",
+     "count": 170,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "equipages",
+     "label": "Équipages",
+     "count": 47,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "arcs",
+     "label": "Arcs",
+     "count": 50,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "naruto",
+   "label": "Naruto",
+   "acc": "#f47b20",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 463,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "biju",
+     "label": "Bijû",
+     "count": 10,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "clans",
+     "label": "Clans",
+     "count": 25,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "techniques",
+     "label": "Techniques",
+     "count": 172,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "hp",
+   "label": "Harry Potter",
+   "acc": "#c9a227",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 260,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "sorts",
+     "label": "Sortilèges",
+     "count": 182,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "potions",
+     "label": "Potions",
+     "count": 107,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "label": "Football",
+   "acc": "#27b36b",
+   "cats": [
+    {
+     "id": "joueurs",
+     "label": "Joueurs actuels",
+     "count": 1500,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "legendes",
+     "label": "Légendes",
+     "count": 1143,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "coachs",
+     "label": "Entraîneurs",
+     "count": 143,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "clubs",
+     "label": "Clubs",
+     "count": 363,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "selections",
+     "label": "Sélections",
+     "count": 55,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "pokemon",
+   "label": "Pokémon",
+   "acc": "#ffcb05",
+   "cats": [
+    {
+     "id": "pokemon",
+     "label": "Pokémon",
+     "count": 1025,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "attaques",
+     "label": "Attaques",
+     "count": 920,
+     "updated": "2026-12-15"
+    },
+    {
+     "id": "talents",
+     "label": "Talents",
+     "count": 284,
+     "updated": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "mha",
+   "label": "My Hero Academia",
+   "acc": "#2fbf9b",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 132,
+     "updated": "2026-12-15"
+    }
+   ]
+  }
+ ]
+}

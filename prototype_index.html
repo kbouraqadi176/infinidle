@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinidle</title>
+<meta name="claude:search" content="Jeu de devinettes en mode infini, inspiré de LoLdle et Wordle. On choisit un univers (League of Legends, Valorant, Marvel MCU, One Piece, Naruto, Harry Potter, football, Pokémon, My Hero Academia) puis une catégorie (personnages, fruits du démon, sortilèges, joueurs, entraîneurs…), on propose des personnages et chaque attribut s'affiche en vert, orange ou rouge jusqu'à trouver le bon, puis une nouvelle partie démarre sans attendre le lendemain. Interface sombre façon jeu vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d13;--panel:#141824;--line:#262c3d;--ink:#eef1f8;--mute:#9aa3b8;--acc:#c8aa6e;--ok:#2f9e5e;--part:#d38b22;--no:#a83434}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.ttl{font-family:"Chakra Petch",Inter,sans-serif;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 22%,#0b0d13),var(--bg));border-bottom:1px solid var(--line);padding:22px 16px 0}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05}
+h1 span{color:var(--acc)}
+.tag{color:var(--mute);font-size:15px}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none}
+#cats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+#cats button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:8px 16px;min-height:44px}
+#cats button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b0d13;font-weight:600}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:12px 14px;font-family:"Chakra Petch",sans-serif;font-size:17px;min-height:44px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top"><h1>Infini<span>dle</span></h1><p class="tag" id="sub">Devine le personnage. Puis le suivant. À l'infini.</p></div>
+  <nav id="tabs" role="tablist"></nav>
+ </div>
+</header>
+
+<style>
+main{padding:22px 16px 60px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr)}}
+.search{position:relative}
+.search input{width:100%;font-size:17px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:52px}
+.search input:disabled{opacity:.5}
+#sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;z-index:5;display:none}
+#sug button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:11px 16px;min-height:44px}
+#sug button[aria-selected=true],#sug button:hover{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stat b{display:block;font-family:"Chakra Petch",sans-serif;font-size:28px;line-height:1.1;color:var(--acc)}
+.stat small{color:var(--mute);font-size:13px}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px}
+.btn.main{background:var(--acc);color:#0b0d13;border-color:var(--acc);font-weight:600}
+.info{color:var(--mute);font-size:14px;margin:10px 0 0}
+</style>
+<main>
+ <div class="wrap">
+  <div id="cats"></div>
+  <div class="bar">
+   <div>
+    <div class="search"><input id="q" autocomplete="off" placeholder="Tape un nom…" aria-label="Proposer un personnage"><div id="sug" role="listbox"></div></div>
+    <div class="actions"><button class="btn" id="giveup">Abandonner</button><button class="btn main" id="next" hidden>Personnage suivant</button></div>
+    <p class="info" id="info"></p>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+
+<style>
+#win{margin-top:20px;border-radius:12px;padding:18px 20px;background:color-mix(in srgb,var(--acc) 18%,var(--panel));border:1px solid var(--acc);display:none}
+#win .ttl{font-size:26px}
+#win p{margin:4px 0 0;color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin:22px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;gap:6px;min-width:760px}
+.row{display:grid;gap:6px}
+.hd div{font-size:13px;color:var(--mute);padding:0 4px 4px;border-bottom:2px solid var(--line)}
+.c{border-radius:8px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:14px;font-weight:600;line-height:1.25;animation:flip .45s both}
+.c.name{background:var(--panel);border:1px solid var(--line);font-family:"Chakra Petch",sans-serif;font-size:15px}
+.ok{background:var(--ok)}.part{background:var(--part)}.no{background:var(--no)}
+.arr{display:block;font-size:12px;opacity:.9;font-weight:400}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+footer{color:var(--mute);font-size:13px;margin-top:30px}
+</style>
+  <div id="win" role="status"><div class="ttl" id="wint"></div><p id="winp"></p></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--part)"></i>Partiel</span><span><i style="background:var(--no)"></i>Faux</span><span>▲ ▼ plus récent / plus ancien</span></div>
+  <div class="scroll"><div class="grid" id="grid"></div></div>
+  <footer id="foot"></footer>
+ </div>
+</main>
+
+<script src="data.js"></script>
+<script>
+{
+const U=window.INF;
+for(const k in U)for(const c of U[k].cats){c.list=c.raw.trim().split('\n').map(l=>{const p=l.split(';');return{n:p[0],v:p.slice(1).map((x,i)=>{const t=c.cols[i][1];return t=='multi'?x.split(','):t=='num'?+x:x})}})}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+let store={};try{store=JSON.parse(localStorage.getItem('infinidle')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('infinidle',JSON.stringify(store))}catch(e){}};
+const key=()=>cur+'/'+catOf(cur).id;
+const st=k=>store[k]||(store[k]={played:0,tries:0,streak:0,best:0,recent:[]});
+let cur=(location.hash||'').slice(1);if(!U[cur])cur='lol';
+const catSel={};const catOf=k=>U[k].cats[catSel[k]||0];
+const games={};let sel=0;
+
+function newGame(){
+ const c=catOf(cur),k=key(),s=st(k);
+ let pool=c.list.filter(x=>!s.recent.includes(x.n));if(!pool.length)pool=c.list;
+ const t=pool[Math.floor(Math.random()*pool.length)];
+ s.recent.push(t.n);while(s.recent.length>Math.min(25,Math.floor(c.list.length/2)))s.recent.shift();save();
+ games[k]={t,g:[],done:false,lost:false};
+}
+function cmp(a,b,col){
+ const[,type,map]=col;
+ if(type=='num')return a==b?['ok','']:['no',b>a?'▲':'▼'];
+ if(type=='ord'){const i=map.indexOf(a),j=map.indexOf(b);return i==j?['ok','']:['no',j>i?'▲':'▼']}
+ const g=x=>map&&map[x];
+ if(type=='multi'){const A=new Set(a),B=new Set(b),i=[...A].filter(x=>B.has(x)).length;
+  if(i==A.size&&i==B.size)return['ok',''];
+  if(i||a.some(x=>g(x)&&b.some(y=>g(y)==g(x))))return['part',''];return['no','']}
+ return[a==b?'ok':(g(a)&&g(a)==g(b))?'part':'no',''];
+}
+function show(v,col){if(col[3])return col[3](v);return Array.isArray(v)?v.join(', '):v}
+function tabs(){
+ $('tabs').innerHTML=Object.entries(U).map(([k,u])=>`<button role="tab" data-k="${k}" aria-selected="${k==cur}">${u.label}</button>`).join('');
+ const cs=U[cur].cats;
+ $('cats').innerHTML=cs.length>1?cs.map((c,i)=>`<button data-i="${i}" aria-pressed="${i==(catSel[cur]||0)}">${c.label} <small>(${c.list.length})</small></button>`).join(''):'';
+ $('cats').style.display=cs.length>1?'flex':'none';
+}
+function render(){
+ const u=U[cur],c=catOf(cur),G=games[key()],s=st(key());
+ document.documentElement.style.setProperty('--acc',u.acc);
+ const tpl=`grid-template-columns:160px repeat(${c.cols.length},minmax(0,1fr))`;
+ $('grid').style.minWidth=Math.max(520,160+c.cols.length*105)+'px';
+ $('grid').innerHTML=`<div class="row hd" style="${tpl}"><div>${c.label}</div>${c.cols.map(x=>`<div>${esc(x[0])}</div>`).join('')}</div>`+
+  (G.g.length?G.g.slice().reverse().map(x=>`<div class="row" style="${tpl}"><div class="c name">${esc(x.n)}</div>${x.v.map((v,i)=>{const[r,a]=cmp(v,G.t.v[i],c.cols[i]);return`<div class="c ${r}" style="animation-delay:${(i+1)*.07}s">${esc(show(v,c.cols[i]))}${a?`<span class="arr">${a}</span>`:''}</div>`}).join('')}</div>`).join(''):`<div class="empty">Propose un premier nom pour commencer.</div>`);
+ $('q').disabled=G.done;$('giveup').hidden=G.done;$('next').hidden=!G.done;
+ $('q').placeholder=G.done?'Partie terminée':`Tape un nom (${c.list.length} au choix)…`;
+ $('win').style.display=G.done?'block':'none';
+ if(G.done){$('wint').textContent=G.lost?`C'était ${G.t.n}`:`Trouvé : ${G.t.n}`;$('winp').textContent=G.lost?'Série remise à zéro. On repart ?':`En ${G.g.length} essai${G.g.length>1?'s':''}. Appuie sur Entrée pour le suivant.`;}
+ $('info').textContent=(G.g.length?`${G.g.length} essai${G.g.length>1?'s':''}. `:'')+(c.note||'');
+ const avg=s.played?(s.tries/s.played).toFixed(1):'–';
+ $('stats').innerHTML=[[s.played,'trouvés'],[avg,'essais en moy.'],[s.streak,'série'],[s.best,'meilleure série']].map(([b,l])=>`<div class="stat"><b>${b}</b><small>${l}</small></div>`).join('');
+ $('foot').textContent=`Données saisies à la main : signale-moi toute erreur. Projet de fan non officiel, sans lien avec les ayants droit.`;
+}
+function sugg(){
+ const G=games[key()],q=norm($('q').value),box=$('sug');
+ if(!q||G.done){box.style.display='none';return}
+ const used=new Set(G.g.map(x=>x.n));
+ const m=catOf(cur).list.filter(x=>!used.has(x.n)&&norm(x.n).includes(q)).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q)||a.n.localeCompare(b.n)).slice(0,8);
+ sel=0;box.innerHTML=m.map((x,i)=>`<button role="option" data-n="${esc(x.n)}" aria-selected="${i==0}">${esc(x.n)}</button>`).join('');
+ box.style.display=m.length?'block':'none';
+}
+function guess(n){
+ const G=games[key()],x=catOf(cur).list.find(y=>y.n==n);if(!x||G.done||G.g.includes(x))return;
+ G.g.push(x);$('q').value='';$('sug').style.display='none';
+ if(x==G.t){G.done=true;const s=st(key());s.played++;s.tries+=G.g.length;s.streak++;s.best=Math.max(s.best,s.streak);save();}
+ render();if(!G.done)$('q').focus();
+}
+function go(k){cur=k;if(!games[key()])newGame();try{history.replaceState(null,'','#'+k)}catch(e){}tabs();render();$('q').value='';sugg()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){catSel[cur]=+b.dataset.i;go(cur)}});
+$('q').addEventListener('input',sugg);
+$('q').addEventListener('keydown',e=>{
+ const opts=[...$('sug').querySelectorAll('button')];
+ if(e.key=='ArrowDown'||e.key=='ArrowUp'){if(!opts.length)return;e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:-1)+opts.length)%opts.length;opts.forEach((o,i)=>o.setAttribute('aria-selected',i==sel));opts[sel].scrollIntoView({block:'nearest'})}
+ else if(e.key=='Enter'&&opts[sel]){e.preventDefault();guess(opts[sel].dataset.n)}
+ else if(e.key=='Escape')$('sug').style.display='none';
+});
+$('sug').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();guess(b.dataset.n)}});
+$('giveup').addEventListener('click',()=>{const G=games[key()];if(G.done)return;G.done=true;G.lost=true;st(key()).streak=0;save();render()});
+$('next').addEventListener('click',()=>{newGame();render();$('q').focus()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&games[key()].done&&document.activeElement.tagName!='BUTTON'){newGame();render();$('q').focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('sug').style.display='none'});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(U[k]&&k!=cur)go(k)});
+go(cur);
+}
+</script>
+</body>
+</html>

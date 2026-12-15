@@ -1,0 +1,16 @@
+{
+  "name": "infinidle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Infinidle : jeu de devinettes infini (projet de fan non officiel).",
+  "scripts": {
+    "data": "node scripts/update_all.mjs",
+    "validate": "node scripts/validate.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node tests/ui.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
