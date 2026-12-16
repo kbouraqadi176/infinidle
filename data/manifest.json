@@ -1,6 +1,19 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "universes": [
+  {
+   "id": "prima",
+   "label": "PRIMA Origins",
+   "acc": "#9d8cff",
+   "cats": [
+    {
+     "id": "perso",
+     "label": "Personnages",
+     "count": 130,
+     "updated": "2026-12-16"
+    }
+   ]
+  },
   {
    "id": "lol",
    "label": "League of Legends",
