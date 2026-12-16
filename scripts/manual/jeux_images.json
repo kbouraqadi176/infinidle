@@ -1,0 +1,45 @@
+{
+ "exclure": [
+  "Wordle",
+  "Hattrick",
+  "Prince of Persia",
+  "Gears of War 2",
+  "Dr. Mario",
+  "2048",
+  "Brawlhalla",
+  "Subnautica",
+  "Call of Duty : Black Ops III",
+  "Mass Effect",
+  "Mass Effect 3",
+  "Crysis",
+  "Crysis 2",
+  "Crysis 3",
+  "Mount and Blade II: Bannerlord",
+  "World of Warships",
+  "Dead Space",
+  "Unreal Tournament",
+  "Devil May Cry 4",
+  "Command and Conquer : Alerte rouge 3",
+  "Medal of Honor: Airborne"
+ ],
+ "captures": {
+  "Minecraft": "Screenshot from the Minecraft Nether.png",
+  "Fortnite": "Battling in fortnite.jpg",
+  "The Legend of Zelda: Breath of the Wild": "Climbing in BotW.jpg",
+  "The Legend of Zelda : Tears of the Kingdom": "Tears of the kingdom contraptions.jpg",
+  "Mario Kart 8": "MK8 Mario Circuit.jpg",
+  "Free Fire": "FreeFireCraftlandEditor.png",
+  "Grand Theft Auto V": "Grand Theft Auto V combat.jpg"
+ },
+ "vignettes": {
+  "Roblox": "Roblox logo (2006).png"
+ },
+ "autre": {
+  "Counter-Strike 2": 3,
+  "Mass Effect 2": 3,
+  "Spore": 3,
+  "Postal²": 3,
+  "MapleStory": 3,
+  "Star Wars Battlefront II": 3
+ }
+}

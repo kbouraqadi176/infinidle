@@ -22,8 +22,9 @@ function dropCols(d) {
 // Droits d'image : pas de photo de joueur (drapeau de la nationalité à la place), pas d'image Fandom pour le MCU,
 // et pour Harry Potter seulement les images fournies par HP-API. Sans image, le jeu affiche un rond avec les initiales.
 // adresses mortes chez l'hébergeur (404) : on ne les demande plus, le jeu affiche les initiales
-const DEAD = ['Hanzo_and_The_Salamander.png'];
+const DEAD = ['Hanzo_and_The_Salamander.png', 'f/f5/Nishi.png', '2/26/Himawari.png', '2/24/K%C5%8Dsuke.png', '6/6a/Musai.png', 'a/ab/Tami.png'];
 function imagePolicy(d) {
+  for (const e of d.entries) if (e.shot && DEAD.some(x => e.shot.includes(x))) delete e.shot;
   for (const e of d.entries) if (e.img && DEAD.some(x => e.img.includes(x))) delete e.img;
   const id = d.universe + '/' + d.id;
   if (id === 'foot/joueurs') {

@@ -1,0 +1,377 @@
+{
+ "obligatoires": {
+  "Minecraft": [],
+  "Grand Theft Auto V": [
+   "GTA V",
+   "GTA 5"
+  ],
+  "Grand Theft Auto: San Andreas": [
+   "GTA San Andreas",
+   "GTA SA"
+  ],
+  "Red Dead Redemption 2": [
+   "RDR2"
+  ],
+  "Fortnite": [],
+  "Roblox": [],
+  "Among Us": [],
+  "League of Legends": [
+   "LoL"
+  ],
+  "Valorant": [],
+  "Counter-Strike 2": [
+   "CS2"
+  ],
+  "Overwatch 2": [],
+  "Apex Legends": [
+   "Apex"
+  ],
+  "PUBG: Battlegrounds": [
+   "PUBG"
+  ],
+  "Call of Duty: Warzone": [
+   "Warzone"
+  ],
+  "Rocket League": [],
+  "Brawlhalla": [],
+  "Brawl Stars": [],
+  "Clash Royale": [],
+  "Clash of Clans": [
+   "CoC"
+  ],
+  "Genshin Impact": [
+   "Genshin"
+  ],
+  "EA Sports FC 24": [
+   "EA FC",
+   "FC 24",
+   "FIFA"
+  ],
+  "Mario Kart 8": [
+   "Mario Kart 8 Deluxe"
+  ],
+  "Super Smash Bros. Ultimate": [
+   "Smash Ultimate",
+   "Smash"
+  ],
+  "The Legend of Zelda: Breath of the Wild": [
+   "BotW",
+   "Zelda Breath of the Wild"
+  ],
+  "The Legend of Zelda: Tears of the Kingdom": [
+   "TotK",
+   "Zelda Tears of the Kingdom"
+  ],
+  "Animal Crossing: New Horizons": [],
+  "Pokémon Red, Blue, and Yellow": [
+   "Pokémon Rouge",
+   "Pokémon Bleu",
+   "Pokémon Rouge et Bleu"
+  ],
+  "Elden Ring": [],
+  "Dark Souls (video game)": [],
+  "The Elder Scrolls V: Skyrim": [
+   "Skyrim"
+  ],
+  "The Witcher 3: Wild Hunt": [
+   "Witcher 3"
+  ],
+  "Baldur's Gate 3": [
+   "BG3"
+  ],
+  "God of War (2018 video game)": [],
+  "God of War (2005 video game)": [],
+  "The Last of Us": [
+   "TLOU"
+  ],
+  "Hollow Knight": [],
+  "Hades (video game)": [],
+  "Stardew Valley": [],
+  "Terraria": [],
+  "Cyberpunk 2077": [],
+  "Assassin's Creed (video game)": [],
+  "Halo: Combat Evolved": [
+   "Halo"
+  ],
+  "Tekken (video game)": [],
+  "Street Fighter II": [
+   "Street Fighter"
+  ],
+  "Sonic the Hedgehog (1991 video game)": [
+   "Sonic"
+  ],
+  "Pac-Man": [],
+  "Tetris": [],
+  "Super Mario Bros.": []
+ },
+ "autres": [
+  "Pong",
+  "Space Invaders",
+  "Asteroids (video game)",
+  "Donkey Kong (1981 video game)",
+  "Frogger",
+  "Galaga",
+  "Q*bert",
+  "Arkanoid",
+  "Bubble Bobble",
+  "Doom (1993 video game)",
+  "Quake (video game)",
+  "Duke Nukem 3D",
+  "Wolfenstein 3D",
+  "Half-Life (video game)",
+  "Half-Life 2",
+  "Portal (video game)",
+  "Portal 2",
+  "Counter-Strike (video game)",
+  "Counter-Strike: Global Offensive",
+  "Team Fortress 2",
+  "Left 4 Dead 2",
+  "Dota 2",
+  "World of Warcraft",
+  "Warcraft III: Reign of Chaos",
+  "StarCraft",
+  "StarCraft II: Wings of Liberty",
+  "Diablo (video game)",
+  "Diablo II",
+  "Overwatch (video game)",
+  "Hearthstone",
+  "Age of Empires II",
+  "Civilization VI",
+  "The Sims",
+  "The Sims 4",
+  "SimCity 2000",
+  "RollerCoaster Tycoon",
+  "Myst",
+  "Tomb Raider (1996 video game)",
+  "Resident Evil (1996 video game)",
+  "Resident Evil 4",
+  "Silent Hill 2",
+  "Metal Gear Solid (1998 video game)",
+  "Final Fantasy VII",
+  "Final Fantasy X",
+  "Kingdom Hearts (video game)",
+  "Crash Bandicoot (video game)",
+  "Spyro the Dragon",
+  "Rayman (video game)",
+  "Gran Turismo (1997 video game)",
+  "Need for Speed: Most Wanted (2005 video game)",
+  "Mario Kart Wii",
+  "Super Mario 64",
+  "Super Mario World",
+  "Super Mario Odyssey",
+  "Super Mario Galaxy",
+  "Super Mario Bros. 3",
+  "The Legend of Zelda (video game)",
+  "The Legend of Zelda: Ocarina of Time",
+  "Metroid",
+  "Super Metroid",
+  "Kirby's Dream Land",
+  "Donkey Kong Country",
+  "GoldenEye 007 (1997 video game)",
+  "Pokémon Gold and Silver",
+  "Pokémon Go",
+  "Wii Sports",
+  "Wii Fit",
+  "Nintendogs",
+  "Splatoon",
+  "Luigi's Mansion",
+  "Fire Emblem: Three Houses",
+  "Uncharted 2: Among Thieves",
+  "Horizon Zero Dawn",
+  "Marvel's Spider-Man (video game)",
+  "Ghost of Tsushima",
+  "Bloodborne",
+  "Sekiro: Shadows Die Twice",
+  "Shadow of the Colossus",
+  "Ico",
+  "Death Stranding",
+  "Gears of War",
+  "Forza Horizon 5",
+  "Fable (2004 video game)",
+  "Mass Effect 2",
+  "BioShock",
+  "Fallout (video game)",
+  "Fallout 3",
+  "Fallout: New Vegas",
+  "The Elder Scrolls III: Morrowind",
+  "The Witcher (video game)",
+  "Far Cry 3",
+  "Call of Duty 4: Modern Warfare",
+  "Call of Duty: Black Ops",
+  "Battlefield 1942",
+  "Destiny 2",
+  "Warframe",
+  "Path of Exile",
+  "Lost Ark",
+  "Final Fantasy XIV",
+  "Guild Wars 2",
+  "EVE Online",
+  "RuneScape",
+  "Old School RuneScape",
+  "Dead Cells",
+  "Celeste (video game)",
+  "Cuphead",
+  "Undertale",
+  "Deltarune",
+  "Limbo (video game)",
+  "Inside (video game)",
+  "Braid (video game)",
+  "Super Meat Boy",
+  "The Binding of Isaac: Rebirth",
+  "Slay the Spire",
+  "Vampire Survivors",
+  "Balatro",
+  "Palworld",
+  "Valheim",
+  "Rust (video game)",
+  "Ark: Survival Evolved",
+  "DayZ (video game)",
+  "Phasmophobia (video game)",
+  "Lethal Company",
+  "Fall Guys",
+  "Dead by Daylight",
+  "Sea of Thieves",
+  "No Man's Sky",
+  "Subnautica",
+  "Satisfactory",
+  "Factorio",
+  "RimWorld",
+  "Cities: Skylines",
+  "Euro Truck Simulator 2",
+  "Microsoft Flight Simulator (2020 video game)",
+  "Garry's Mod",
+  "Five Nights at Freddy's (video game)",
+  "Outlast",
+  "Amnesia: The Dark Descent",
+  "Slender: The Eight Pages",
+  "It Takes Two (video game)",
+  "Monster Hunter: World",
+  "Monster Hunter Rise",
+  "Persona 5",
+  "NieR: Automata",
+  "Yakuza 0",
+  "Devil May Cry (video game)",
+  "Bayonetta (video game)",
+  "Mortal Kombat (1992 video game)",
+  "Mortal Kombat 11",
+  "Dragon Ball FighterZ",
+  "Naruto Shippuden: Ultimate Ninja Storm 4",
+  "Just Dance (video game)",
+  "Guitar Hero (video game)",
+  "Geometry Dash",
+  "Flappy Bird",
+  "Angry Birds (video game)",
+  "Candy Crush Saga",
+  "Subway Surfers",
+  "Temple Run",
+  "Fruit Ninja",
+  "Cut the Rope",
+  "Plants vs. Zombies (video game)",
+  "2048 (video game)",
+  "Doodle Jump",
+  "Hay Day",
+  "Honor of Kings",
+  "Mobile Legends: Bang Bang",
+  "Free Fire (video game)",
+  "Call of Duty: Mobile",
+  "Honkai: Star Rail",
+  "Zenless Zone Zero",
+  "Wuthering Waves",
+  "Teamfight Tactics",
+  "Legends of Runeterra",
+  "Marvel Rivals",
+  "The Finals",
+  "Helldivers 2",
+  "Black Myth: Wukong",
+  "Astro Bot",
+  "Hogwarts Legacy",
+  "Starfield (video game)",
+  "Alan Wake",
+  "Control (video game)",
+  "Returnal",
+  "Kingdom Come: Deliverance",
+  "Disco Elysium",
+  "Divinity: Original Sin II",
+  "Outer Wilds",
+  "Return of the Obra Dinn",
+  "What Remains of Edith Finch",
+  "Journey (2012 video game)",
+  "Hotline Miami",
+  "Katana Zero",
+  "Ori and the Blind Forest",
+  "Hollow Knight: Silksong",
+  "Clair Obscur: Expedition 33",
+  "Split Fiction",
+  "R.E.P.O.",
+  "Peak (video game)",
+  "Schedule I",
+  "Arc Raiders",
+  "Kingdom Come: Deliverance II",
+  "Monster Hunter Wilds",
+  "Donkey Kong Bananza",
+  "Mario Kart World",
+  "Ghost of Yōtei"
+ ],
+ "noms": {
+  "EA Sports FC 24": "EA Sports FC",
+  "Overwatch 2": "Overwatch 2"
+ },
+ "corrections": {
+  "Overwatch 2": {
+   "genre": [
+    "Tir"
+   ],
+   "plats": [
+    "PC",
+    "PlayStation",
+    "Xbox",
+    "Nintendo"
+   ],
+   "dev": [
+    "Blizzard Entertainment"
+   ],
+   "pub": [
+    "Blizzard Entertainment"
+   ],
+   "annee": 2022,
+   "franchise": [
+    "Overwatch"
+   ],
+   "mode": [
+    "Multi"
+   ],
+   "steam": 2357570
+  },
+  "Call of Duty: Warzone": {
+   "genre": [
+    "Tir",
+    "Battle royale"
+   ],
+   "plats": [
+    "PC",
+    "PlayStation",
+    "Xbox"
+   ],
+   "dev": [
+    "Infinity Ward",
+    "Raven Software"
+   ],
+   "pub": [
+    "Activision"
+   ],
+   "annee": 2020,
+   "franchise": [
+    "Call of Duty"
+   ],
+   "mode": [
+    "Multi"
+   ],
+   "steam": 1962663
+  },
+  "Sonic the Hedgehog (1991 video game)": {
+   "franchise": [
+    "Sonic"
+   ]
+  }
+ }
+}

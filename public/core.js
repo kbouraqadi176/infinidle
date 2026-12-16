@@ -40,6 +40,7 @@ export function cmp(a, b, col) {
 
 // ---- difficulté : la cible est tirée parmi les plus connus ; l'autocomplétion garde TOUTE la base
 export function pool(data, d) {
+  if (data.pools) return d === 'expert' || !data.pools[d] ? data.entries : [...data.entries].sort((a, b) => b.pop - a.pop).slice(0, data.pools[d]);
   const list = data.entries, n = list.length;
   if (d === 'expert') return list;
   const share = d === 'facile' ? 0.2 : 0.5, min = d === 'facile' ? 15 : 40;
@@ -50,7 +51,9 @@ export function pool(data, d) {
 // Fandom refuse (403) les images demandées sans site d'origine : on lui envoie l'origine seule, rien aux autres hébergeurs.
 export const refPolicy = url => /^https:\/\/static\.wikia\.nocookie\.net\//.test(url) ? 'origin' : 'no-referrer';
 export const safeImg = x => x && x.img && /^(https:\/\/|images\/)/.test(x.img) ? x.img : null;
-export const hasPic = x => !!safeImg(x) && !x.nopic; // utilisable pour les modes « image » (ni drapeau, ni portrait manquant)
+// « shot » : capture dédiée aux modes image (jeux vidéo : l'image de la vignette porte le titre)
+export const riddleImg = x => (x.shot && x.shot.startsWith('https://') ? x.shot : safeImg(x));
+export const hasPic = x => !!riddleImg(x) && !x.nopic; // utilisable pour les modes « image » (ni drapeau, ni portrait manquant)
 
 // Vignette d'un personnage : un rond de couleur avec ses initiales, recouvert par l'image quand elle se charge.
 // Jamais d'image cassée : en cas d'échec l'image est retirée et les initiales restent.

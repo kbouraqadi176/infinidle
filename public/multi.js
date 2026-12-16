@@ -1,6 +1,6 @@
 // Multijoueur tour par tour : un personnage secret commun, chacun voit les noms proposés par les autres
 // mais seulement une partie de leurs couleurs, tirée au hasard. L'hôte calcule tout et n'envoie à chacun que ce qu'il a le droit de voir.
-import { $, esc, DIFFS, store, save, loadData, show, cmp, avatar, searchBox, sound, confetti, MODES, availableModes, candidates, loadQuotes, quoteOf, quoteClues, drawRiddle } from './core.js';
+import { $, esc, DIFFS, store, save, loadData, show, cmp, avatar, riddleImg, searchBox, sound, confetti, MODES, availableModes, candidates, loadQuotes, quoteOf, quoteClues, drawRiddle } from './core.js';
 
 // image floue et silhouette : aucune vignette tant que la manche dure
 const blind = () => V && V.phase !== 'end' && ['image', 'silhouette'].includes(V.settings.m);
@@ -87,7 +87,7 @@ function setOnline(p, on) {
 function viewFor(p) {
   const all = H.phase === 'end', m = H.settings.m, wrong = H.log.filter(l => !l.hit).length;
   // seule l'énigme part chez les invités : la citation et ses indices, ou l'adresse de l'image à flouter
-  const riddle = H.phase === 'lobby' || m === 'classique' ? null : { mode: m, wrong, done: all, img: m === 'citation' ? null : H.target.img, quote: H.quote, clues: m === 'citation' ? quoteClues(H.data, H.target, wrong) : [] };
+  const riddle = H.phase === 'lobby' || m === 'classique' ? null : { mode: m, wrong, done: all, img: m === 'citation' ? null : riddleImg(H.target), quote: H.quote, clues: m === 'citation' ? quoteClues(H.data, H.target, wrong) : [] };
   return {
     code: H.code, phase: H.phase, settings: H.settings, me: p.id, host: H.players[0].id, turn: H.turn, round: H.round, winner: H.winner,
     riddle, players: H.players.map(({ id, name, color, score, out, online }) => ({ id, name, color, score, out, online })),
