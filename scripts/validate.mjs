@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { OUT, norm } from './lib/common.mjs';
+import { checkFiles } from './prima/antispoiler.mjs';
 const man = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8'));
 let errors = 0, warns = 0; const rows = [];
 const E = (m) => { errors++; console.error('  ✘ ' + m); }, W = (m) => { warns++; console.warn('  ⚠ ' + m); };
@@ -15,7 +16,7 @@ for (const u of man.universes) for (const c of u.cats) {
     if (x.v.length !== d.cols.length) E(`${tag}: « ${x.n} » a ${x.v.length} valeurs pour ${d.cols.length} colonnes`);
     x.v.forEach((v, i) => { const col = d.cols[i]; if (!col) return;
       if (empty(v)) E(`${tag}: « ${x.n} » attribut vide (${col.label}) — utiliser « Inconnu »`);
-      else if (col.type === 'num' && typeof v !== 'number') E(`${tag}: « ${x.n} » ${col.label} devrait être un nombre`);
+      else if (col.type === 'num' && typeof v !== 'number' && v !== 'Inconnu') E(`${tag}: « ${x.n} » ${col.label} devrait être un nombre`);
       else if (col.type === 'multi' && !Array.isArray(v)) E(`${tag}: « ${x.n} » ${col.label} devrait être une liste`);
       else if (col.type === 'eq' && typeof v !== 'string') E(`${tag}: « ${x.n} » ${col.label} devrait être un texte`); });
     if (!(x.pop >= 0 && x.pop <= 1)) E(`${tag}: « ${x.n} » popularité invalide`);
@@ -33,6 +34,7 @@ for (const u of man.universes) for (const c of u.cats) {
   if (unk.length) W(`${tag}: forte part d'« Inconnu » : ${unk.join(', ')}`);
   rows.push([tag, d.entries.length, d.cols.length, errors === e0 ? 'OK' : 'ERREURS']);
 }
+for (const b of checkFiles()) E('anti-spoiler PRIMA : ' + b);
 console.log('\nCatégorie'.padEnd(22) + 'Entrées'.padEnd(9) + 'Colonnes  État');
 for (const r of rows) console.log(r[0].padEnd(21) + String(r[1]).padEnd(9) + String(r[2]).padEnd(10) + r[3]);
 console.log(`\n${rows.length} catégories, ${rows.reduce((a, r) => a + r[1], 0)} entrées, ${errors} erreur(s), ${warns} avertissement(s).`);

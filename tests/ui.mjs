@@ -14,7 +14,7 @@ const errors = [];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const page = await context.newPage();
-page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text() + ' ' + m.location().url); });
 page.on('pageerror', e => errors.push(String(e)));
 try {
   await page.addInitScript(() => localStorage.setItem('infinidle_debug', '1'));
@@ -70,20 +70,23 @@ try {
   ok(await page.locator(`#sug button[data-n="${rare}"]`).count() === 1, `Facile : l'autocomplétion propose quand même « ${rare} »`);
   await page.click('#diff button[data-d="normal"]');
 
-  // Images : désactivées par défaut, activables sur Pokémon, absentes ailleurs
+  // Images : affichées par défaut, masquables ; initiales si pas d'image
   await page.goto(`${URL_}#pokemon/pokemon`); await page.reload();
   await page.waitForFunction(() => !document.getElementById('q').disabled);
   ok(await page.locator('#imgtoggle').isVisible(), 'Images : bouton visible pour Pokémon');
-  await page.fill('#q', 'pika'); await page.keyboard.press('Enter');
-  await page.waitForSelector('.row:not(.hd)');
-  ok(await page.locator('.pic').count() === 0, 'Images : aucune image par défaut (aucune requête distante)');
-  await page.click('#imgbtn');
-  await page.waitForFunction(() => document.querySelectorAll('img.pic').length >= 1, null, { timeout: 5000 }).catch(() => {});
-  ok(await page.locator('img.pic').count() >= 1 && (await page.locator('img.pic').first().getAttribute('src')).startsWith('https://raw.githubusercontent.com/PokeAPI/'), 'Images : affichées après activation, depuis PokéAPI');
+  await page.fill('#q', 'pika'); ok(await page.locator('#sug .ava').count() >= 1, 'Images : portraits dans l\'autocomplétion');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.row:not(.hd) .ava img');
+  ok((await page.locator('.row .ava img').first().getAttribute('src')).startsWith('https://raw.githubusercontent.com/PokeAPI/'), 'Images : depuis PokéAPI, dans la première colonne');
+  await page.click('#imgbtn'); ok(await page.locator('.row .ava').count() === 0, 'Images : masquées par le bouton');
   await page.click('#imgbtn');
   await page.goto(`${URL_}#naruto/clans`); await page.reload();
   await page.waitForFunction(() => !document.getElementById('q').disabled);
   ok(await page.locator('#imgtoggle').isHidden(), 'Images : bouton masqué pour une catégorie sans image');
+  const foot = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'foot', 'joueurs.json'), 'utf8')).entries;
+  ok(foot.every(x => !x.img || x.img.startsWith('https://flagcdn.com/')), 'Football : drapeaux seulement, aucune photo de joueur');
+  const mcu = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'mcu', 'perso.json'), 'utf8')).entries;
+  ok(mcu.every(x => !x.img), 'MCU : aucune image');
 
   // Alias de recherche
   await page.goto(`${URL_}#pokemon/pokemon`); await page.reload();

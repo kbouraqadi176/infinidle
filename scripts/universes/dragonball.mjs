@@ -48,7 +48,7 @@ export async function run() {
   writeCategory('dragonball', 'perso', {
     label: 'Personnages',
     cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'race', label: 'Race', type: 'eq' }, { key: 'taille', label: 'Taille', type: 'num', fmt: 'cm' }, { key: 'poids', label: 'Poids (kg)', type: 'num', fmt: 'dash0' }, { key: 'alleg', label: 'Camp / organisation', type: 'eq' }, { key: 'serie', label: 'Première série', type: 'ord', order: SORDER }],
-    note: 'Taille et poids : valeur « adulte » du wiki quand il y en a plusieurs (0 = inconnu). Première série d\'après les personnages listés dans chaque anime. Race et camp : regroupements automatiques, donc approximatifs.',
+    note: 'Première série d\'après les personnages listés dans chaque anime. Race et camp : regroupements automatiques, donc approximatifs.',
     sources: [{ name: 'AniList (liste, genre, favoris, images)', url: 'https://anilist.co' }, { name: 'Dragon Ball Wiki (CC BY-SA)', url: 'https://dragonball.fandom.com', licence: 'CC BY-SA' }], entries: U,
   });
 }

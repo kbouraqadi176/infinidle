@@ -1,0 +1,39 @@
+{
+  "onepiece/perso": [
+    {"n": "Monkey D. Luffy", "q": "Je serai le roi des pirates !"},
+    {"n": "Roronoa Zoro", "q": "Une blessure dans le dos est une honte pour un bretteur."},
+    {"n": "Usopp", "q": "Je suis le brave guerrier des mers !"},
+    {"n": "Franky", "q": "Suuupeeer !"},
+    {"n": "Brook", "q": "Yohohohoho !"},
+    {"n": "Nico Robin", "q": "Je veux vivre !"}
+  ],
+  "naruto/perso": [
+    {"n": "Naruto Uzumaki", "q": "Je deviendrai Hokage !"},
+    {"n": "Shikamaru Nara", "q": "Quelle galère…"},
+    {"n": "Kakashi Hatake", "q": "Ceux qui abandonnent leurs compagnons sont pires que des moins que rien."},
+    {"n": "Sasuke Uchiha", "q": "J'ai un objectif : tuer un certain homme."}
+  ],
+  "hp/perso": [
+    {"n": "Albus Dumbledore", "q": "Ce sont nos choix qui montrent ce que nous sommes vraiment."},
+    {"n": "Hermione Granger", "q": "C'est Leviosa, pas Leviosaaa !"},
+    {"n": "Rubeus Hagrid", "q": "Tu es un sorcier, Harry."},
+    {"n": "Dobby", "q": "Dobby est un elfe libre !"},
+    {"n": "Drago Malefoy", "q": "Mon père en entendra parler !"}
+  ],
+  "mcu/perso": [
+    {"n": "Tony Stark", "q": "Je suis Iron Man."},
+    {"n": "Steve Rogers", "q": "Je peux faire ça toute la journée."},
+    {"n": "Groot", "q": "Je s'appelle Groot."},
+    {"n": "Bruce Banner", "q": "Mon secret, c'est que je suis toujours en colère."},
+    {"n": "T'Challa", "q": "Wakanda pour toujours !"},
+    {"n": "Thanos", "q": "Je suis inéluctable."}
+  ],
+  "simpsons/perso": [
+    {"n": "Homer Simpson", "q": "D'oh !"},
+    {"n": "Bart Simpson", "q": "Ay caramba !"},
+    {"n": "Nelson Muntz", "q": "Ha ha !"},
+    {"n": "Montgomery Burns", "q": "Excellent…"},
+    {"n": "Ned Flanders", "q": "Salut-salut, voisin !"},
+    {"n": "Apu Nahasapeemapetilon", "q": "Merci, revenez nous voir !"}
+  ]
+}

@@ -84,7 +84,7 @@ export async function run() {
       { key: 'club', label: 'Club actuel', type: 'eq', groups: Object.fromEntries(E.filter(x => x.v[5] !== 'Aucun').map(x => [x.v[5], x.v[6]])) },
       { key: 'champ', label: 'Championnat', type: 'eq' },
     ],
-    note: "Joueurs actifs (classés par valeur marchande), retraités (nés avant 1991, classés par notoriété sur Wikipédia) et entraîneurs actuels des grands championnats (un ancien joueur devenu entraîneur est classé « Entraîneur », son poste est celui de sa carrière). Club actuel : « Aucun » pour les retraités. Orange : même continent, même famille de poste, même championnat. Ballons d'Or : liste saisie à la main. Clubs au 6 juillet 2026 (dernier état du jeu de données).",
+    note: "Joueurs actifs (classés par valeur marchande), retraités (nés avant 1991, classés par notoriété sur Wikipédia) et entraîneurs actuels des grands championnats (un ancien joueur devenu entraîneur est classé « Entraîneur », son poste est celui de sa carrière). Club actuel : « Aucun » pour les retraités. Orange : même continent, même famille de poste, même championnat. Clubs au 6 juillet 2026 (dernier état du jeu de données).",
     sources: [{ name: 'Transfermarkt datasets (dcaribou, CC0)', url: 'https://github.com/dcaribou/transfermarkt-datasets', note: 'Gel du jeu de données : 6 juillet 2026.' }, { name: 'Wikidata (CC0)', url: 'https://www.wikidata.org' }, { name: "Ballons d'Or : saisie manuelle", url: '' }], entries: E,
   });
   const c = k => E.filter(x => x.v[0] === k).length;

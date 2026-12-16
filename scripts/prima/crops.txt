@@ -1,0 +1,9 @@
+# Visages repris des planches d'équipes. id  image  x  y  côté   (image = numéro dans .cache/prima/crea ; pixels d'origine)
+# Règle : visage d'au moins 70 px de large dans l'image d'origine, net, de face ou de profil, sans texte ; sinon initiales.
+# Ces images restent à leur taille d'origine et ne sont pas agrandies au-delà de 128 px sur la carte de victoire.
+serpente    35  425 515 150
+kangourou   40  310 180 160
+cygne-noir  40  690 180 160
+mangouste   39  605 285 170
+ombre       34  356 722 148
+soleil      34  528 722 150

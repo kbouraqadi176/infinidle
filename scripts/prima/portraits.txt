@@ -1,0 +1,36 @@
+# id  x  y  côté  détourage [flou=x,y,l,h]   (pixels de l'image d'entrée ; le cadrage exclut tout texte)
+# détourage : « g » = modèle isnet-general-use, « a » = isnet-anime, suivi du gamma d'éclaircissement avant le calcul
+# du masque (plusieurs « + » : union des masques) ; « - » : détourage raté, médaillon avec fondu.
+ali              40  88  180  g.35
+amanda           72  48  185  g1
+amine            105  22  195  g.55
+andre            98  68  168  g.55
+dado             118  48  200  g1
+eddy-toruzzi     105  18  190  g1
+franck-toruzzi   100  8  205  a.28
+greg             95  38  205  g.35
+gregory-charklot 38  30  310  g1
+hikari           90  22  200  g1
+ismail           95  78  175  g.55  flou=150,135,75,30
+juan             95  38  208  -
+julio            98  38  200  g1
+kaiko            98  32  195  g1
+kamil            102  48  196  g.7+.55+.45+.35+.28
+kenza            20  20  300  -
+matteo           108  32  185  g1
+maya             30  80  260  g1
+meryem           105  42  195  g1
+moulay           35  58  188  g.55
+nikolas          45  115  230  -
+nos              118  160  200  g1
+santi            112  32  205  g1
+scorpion         55  25  185  g.55
+valentina        60  140  225  g1
+vittorio         60  108  240  -
+# visages des planches d'équipes (recadrés par crops.txt, gardés à leur taille d'origine)
+serpente         0  0  0  -
+kangourou        0  0  0  g1+.5+a1+.4
+cygne-noir       0  0  0  -
+mangouste        0  0  0  g1+.5+a1+.4
+ombre            0  0  0  -
+soleil           0  0  0  -

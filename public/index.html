@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="cartes">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Infinidle</title>
-<meta name="description" content="Jeu de devinettes en mode infini, inspiré de LoLdle et Wordle : plusieurs univers, plusieurs catégories, trois niveaux de difficulté. Projet de fan non officiel.">
+<meta name="description" content="Le jeu de devinettes à l'infini, en solo ou entre amis : un personnage secret, des cartes qui se retournent, et du bluff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
  <div class="wrap">
-  <div class="top"><h1><a href="#" id="logo">Infini<span>dle</span></a></h1><p class="tag">Devine le personnage. Puis le suivant. À l'infini.</p></div>
-  <nav id="tabs" role="tablist" aria-label="Univers"></nav>
+  <div class="top">
+   <h1><a href="#" id="logo" aria-label="Infinidle, accueil"><b>I</b><b>N</b><b>F</b><b>I</b><b>N</b><b>I</b><b>D</b><b>L</b><b>E</b></a></h1>
+   <button class="btn small" id="mute" aria-pressed="true">Son activé</button>
+  </div>
+  <nav id="tabs" role="tablist" aria-label="Univers" hidden></nav>
  </div>
 </header>
 <main id="homepage" hidden>
  <div class="wrap">
-  <h2 class="homeh">Choisis ton sujet</h2>
-  <p class="homep">Devine le personnage, puis le suivant, à l'infini. Un univers, une catégorie, trois niveaux de difficulté.</p>
+  <a class="versus" href="#multi">
+   <span class="hand" aria-hidden="true"><i></i><i></i><i></i></span>
+   <span><span class="ttl">Jouer entre amis</span><span class="sub">Tour par tour, un personnage secret pour tous. Bluffez.</span></span>
+   <span class="btn main">Créer un salon</span>
+  </a>
+  <h2 class="homeh">Ou jouer en solo</h2>
   <div id="cards"></div>
-  <footer><p>Projet de fan non officiel, sans lien avec les ayants droit.</p></footer>
+  <footer><p>Projet de fan non officiel, non commercial. Les images appartiennent à leurs ayants droit respectifs.</p></footer>
  </div>
 </main>
 <main id="gamepage" hidden>
@@ -30,19 +37,22 @@
   <p class="back"><a href="#" id="back">← Tous les sujets</a></p>
   <div class="filters">
    <div id="cats" aria-label="Catégories"></div>
-   <div id="imgtoggle" hidden><button id="imgbtn" class="btn" aria-pressed="false">Afficher les images</button></div>
+   <div id="modes" role="group" aria-label="Mode de jeu"></div>
+   <div id="imgtoggle" hidden><button id="imgbtn" class="btn" aria-pressed="true">Images</button></div>
    <div id="diff" role="group" aria-label="Difficulté"></div>
   </div>
+  <div id="riddle" hidden></div>
   <div class="bar">
    <div>
     <div class="search"><input id="q" autocomplete="off" placeholder="Chargement…" aria-label="Proposer un nom" disabled><div id="sug" role="listbox"></div></div>
-    <div class="actions"><button class="btn" id="giveup">Abandonner</button><button class="btn main" id="next" hidden>Suivant</button></div>
+    <div class="actions"><button class="btn" id="hint" hidden>Un indice</button><button class="btn" id="giveup">Abandonner</button><button class="btn main" id="next" hidden>Suivant</button></div>
+    <div id="hints"></div>
     <p class="info" id="info"></p>
    </div>
    <div class="stats" id="stats"></div>
   </div>
   <div id="win" role="status"><div class="ttl" id="wint"></div><p id="winp"></p></div>
-  <div class="legend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--part)"></i>Partiel</span><span><i style="background:var(--no)"></i>Faux</span><span>▲ ▼ plus grand / plus petit</span></div>
+  <div class="legend" id="legend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--part)"></i>Partiel</span><span><i style="background:var(--no)"></i>Faux</span><span>▲ ▼ plus grand / plus petit</span></div>
   <div class="scroll"><div class="grid" id="grid"></div></div>
   <footer>
    <p id="foot"></p>
@@ -50,6 +60,7 @@
   </footer>
  </div>
 </main>
+<main id="multipage" hidden></main>
 <script type="module" src="app.js"></script>
 </body>
 </html>

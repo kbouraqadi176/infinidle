@@ -1,0 +1,134 @@
+# PRIMA Origins : un personnage par ligne, du plus central au plus discret (l'ordre fixe la difficulté).
+# id | nom affiché | genre | âge en 2026 | rôle | affiliations (;) | nationalité | totem | alias (;)
+# « Inconnu » remplace toute valeur qui dévoilerait un secret de l'intrigue. Ce fichier est public : rien de sensible ici.
+kamil | Kamil Bouradrissi | Homme | 28 | Joueur | PRIMAL SINS;7 Joker | Franco-marocaine | Renard | Kamil;Le Renard
+juan | Juan | Homme | Inconnu | Joueur | PRIMAL SINS;7 Joker | Argentine | Gorille | Le Gorille calme
+greg | Greg Fournier | Homme | 23 | Joueur | PRIMAL SINS;7 Joker;Fratrie Fournier | Française | Serpent | Greg
+matteo | Matteo Da Silva | Homme | 24 | Joueur | PRIMAL SINS;7 Joker | Belge | Coyote | Matteo
+santi | Santi | Homme | 24 | Joueur | PRIMAL SINS;7 Joker | Brésilienne | Gazelle | Santiago de la Nueva;Santiago
+andre | André | Homme | 22 | Joueur | PRIMAL SINS;7 Joker | Espagnole | Paresseux |
+scorpion | Scorpion | Homme | 24 | Gardien | PRIMAL SINS;7 Joker | Russe | Scorpion |
+amanda | Amanda Schrüdel | Femme | 26 | Entraîneur | PRIMAL SINS;ÉCHO;Famille Schrüdel | Allemande | Requin | Amanda
+vittorio | Vittorio | Homme | 24 | Joueur | Inconnu | Italienne | Panthère noire | Vitto;La Panthère noire
+cf | CF | Homme | 32 | Entraîneur | Inconnu | Italienne | Inconnu |
+dd | DD | Homme | Inconnu | Entraîneur | CAFC;PRIMAL SINS | Marocaine | Corbeau | André Boujemra
+valentina | Valentina | Femme | 23 | Organisatrice | ÉCHO | Brésilienne | Chat | Valentina de Lorena;@VALENTINA55
+hikari | Hikari | Femme | 36 | Médecin | ÉCHO | Franco-japonaise | Aucun |
+kaiko | Kaiko | Femme | Inconnu | Journaliste | ÉCHO | Inconnue | Aucun |
+moulay | Moulay Bouradrissi | Homme | Inconnu | Entraîneur | Équipe du Maroc;Famille Bouradrissi | Marocaine | Dragon | Moulay;Le Forgeron;Le Patriarche
+amine | Amine | Homme | 19 | Joueur | Équipe du Maroc;Famille Bouradrissi | Marocaine | Tigre |
+nos | Nos | Homme | 26 | Garde du corps | Fratrie Fournier | Française | Licorne | Killian Fournier;Killian
+dado | Dado | Homme | 25 | Civil | Fratrie Fournier | Française | Lapin | Clément Fournier;Clément
+kamyl | Kamyl | Homme | Inconnu | Joueur | Équipe du Maroc | Marocaine | Lion | Kamylouvitch;Kamylou
+ismail | Ismail Nasser | Homme | 20 | Joueur | Équipe du Maroc | Marocaine | Aucun | Ismail
+ali | Ali Nasser | Homme | 18 | Joueur | Équipe du Maroc | Marocaine | Aucun | Ali
+nikolas | Nikolas Schrüdel | Homme | 20 | Joueur | PYE;Famille Schrüdel | Allemande | Aucun | Nikolas;Le Loup égaré
+kenza | Kenza Bouradrissi | Femme | Inconnu | Famille | Famille Bouradrissi | Marocaine | Lionne | Kenza
+meryem | Meryem | Femme | Inconnu | Civil | Aucune | Marocaine | Aucun |
+eddy-toruzzi | Eddy Toruzzi | Homme | 24 | Joueur | France | Française | Serpent à sonnette | Eddy
+gregory-charklot | Gregory Charklot | Homme | 20 | Joueur | France | Française | Gazelle | Gregory;L'Ailier inarrêtable
+franck-toruzzi | Franck Toruzzi | Homme | Inconnu | Entraîneur | France | Française | Aigle | Franck;Le Patriarche
+assia | Assia | Femme | Inconnu | Famille | Famille Bouradrissi | Marocaine | Ourse |
+mustafa | Mustafa Daoudi | Homme | Inconnu | Famille | Famille Bouradrissi | Marocaine | Lion | Mustafa
+marc | Marc Schrüdel | Homme | 56 | Famille | Famille Schrüdel | Allemande | Rhinocéros | Marc
+pf | PF | Homme | Inconnu | Staff PRIMA | Inconnu | Inconnue | Aucun | Prof Fou;Le Prof Fou
+alessio | Alessio Varela | Homme | 23 | Joueur | PYE | Italienne et espagnole | Aucun | Alessio;Le Ressuscité
+maya | Maya | Femme | 52 | Inconnu | Inconnu | Brésilienne | Chauve-souris |
+julio | Julio | Homme | 58 | Inconnu | Inconnu | Inconnue | Scorpion |
+najib | Najib Nasser | Homme | 23 | Civil | Famille Bouradrissi | Marocaine | Aucun | Najib
+youssef | Youssef | Homme | 25 | Inconnu | CAFC | Marocaine | Aucun |
+maete | Maete | Femme | Inconnu | Civil | CAFC | Marocaine | Aucun |
+rex | Rex | Homme | Inconnu | Garde du corps | Inconnu | Inconnue | Aucun |
+loulou | Loulou | Inconnu | Inconnu | Garde du corps | Inconnu | Inconnue | Aucun |
+thalia | Thalia | Femme | Inconnu | Civil | Aucune | Inconnue | Aucun |
+# ---- équipes du tournoi
+buffle-anglais | Le Buffle | Homme | Inconnu | Joueur | Angleterre | Anglaise | Buffle |
+sniper | Le Sniper | Homme | Inconnu | Joueur | Angleterre | Anglaise | Cobra |
+genie-endormi | Le Génie endormi | Homme | Inconnu | Joueur | Nexus FC | Inconnue | Koala |
+piege | Le Piège | Homme | Inconnu | Joueur | Nexus FC | Inconnue | Araignée |
+gardien-stratege | Le Gardien stratège | Inconnu | Inconnu | Gardien | Phantom FC | Inconnue | Hibou |
+coach-fantome | Le Coach fantôme | Inconnu | Inconnu | Entraîneur | Phantom FC | Inconnue | Faucon |
+prodige-brise | Le Prodige brisé | Inconnu | Inconnu | Joueur | PYE | Inconnue | Aucun |
+rejet-silencieux | Le Rejet silencieux | Inconnu | Inconnu | Joueur | PYE | Inconnue | Aucun |
+arme-ratee | L'Arme ratée | Inconnu | Inconnu | Joueur | PYE | Inconnue | Aucun |
+experience | L'Expérience | Inconnu | Inconnu | Joueur | PYE | Inconnue | Aucun |
+ecureuils | Les Écureuils | Homme | Inconnu | Joueur | Espagne | Espagnole | Écureuil | Les jumeaux;Le Penseur;Le Créateur
+finisseur | Le Finisseur | Inconnu | Inconnu | Joueur | Espagne | Espagnole | Aucun |
+dernier-rempart | Le Dernier Rempart | Homme | Inconnu | Joueur | Argentine | Argentine | Aucun |
+prism | Prism | Inconnu | Inconnu | Joueur | Omniform Axis FC | Inconnue | Hibou | Le Répartiteur absolu
+aethon | Aethon | Inconnu | Inconnu | Joueur | Omniform Axis FC | Inconnue | Murène | L'Agent de mutation
+kern | Kern | Inconnu | Inconnu | Joueur | Omniform Axis FC | Inconnue | Aucun |
+vyra | Vyra | Inconnu | Inconnu | Joueur | Omniform Axis FC | Inconnue | Aucun |
+orix | Orix | Inconnu | Inconnu | Joueur | Omniform Axis FC | Inconnue | Aucun |
+syn | Syn | Inconnu | Inconnu | Joueur | Omniform Axis FC | Inconnue | Aucun |
+ombre | L'Ombre | Femme | Inconnu | Joueur | Beast Academy | Inconnue | Taureau | La Machine
+soleil | Le Soleil | Homme | Inconnu | Joueur | Beast Academy | Inconnue | Soleil | Le Génie naturel
+orfeu | Orfeu | Homme | Inconnu | Joueur | Brésil | Brésilienne | Ara | Le Danseur fantôme
+o-mimico | O Mímico | Inconnu | Inconnu | Joueur | Brésil | Brésilienne | Caméléon |
+raio | Raio | Inconnu | Inconnu | Joueur | Brésil | Brésilienne | Aucun |
+compasso | Compasso | Homme | Inconnu | Joueur | Brésil | Brésilienne | Aucun |
+fumaca | Fumaça | Inconnu | Inconnu | Joueur | Brésil | Brésilienne | Panthère |
+der-wachter | Der Wächter | Homme | Inconnu | Joueur | Allemagne | Allemande | Pélican | Le Gardien du jeu
+der-taktiker | Der Taktiker | Homme | Inconnu | Joueur | Allemagne | Allemande | Fourmi | Le Stratège silencieux
+die-mauer | Die Mauer | Inconnu | Inconnu | Joueur | Allemagne | Allemande | Aucun |
+maschine | Maschine | Inconnu | Inconnu | Joueur | Allemagne | Allemande | Aucun |
+rechner | Rechner | Inconnu | Inconnu | Joueur | Allemagne | Allemande | Aucun |
+ancrage | Ancrage | Inconnu | Inconnu | Joueur | Allemagne | Allemande | Aucun |
+gravak | Gravak | Homme | Inconnu | Joueur | République de Varka | Varkienne | Buffle | Le Briseur
+veltor | Veltor | Homme | Inconnu | Joueur | République de Varka | Varkienne | Poulpe | L'Ancre vivante
+drak | Drak | Inconnu | Inconnu | Joueur | République de Varka | Varkienne | Aucun |
+morga | Morga | Inconnu | Inconnu | Joueur | République de Varka | Varkienne | Aucun |
+karn | Karn | Inconnu | Inconnu | Joueur | République de Varka | Varkienne | Aucun |
+torv | Torv | Inconnu | Inconnu | Joueur | République de Varka | Varkienne | Aucun |
+chroma | Chroma | Homme | Inconnu | Joueur | Nexus Verde FC | Inconnue | Caméléon | Le Mirage vivant
+abyss | Abyss | Homme | Inconnu | Joueur | Nexus Verde FC | Inconnue | Méduse | Le Cerveau fluide
+aero | Aero | Inconnu | Inconnu | Joueur | Nexus Verde FC | Inconnue | Aucun |
+veil | Veil | Inconnu | Inconnu | Joueur | Nexus Verde FC | Inconnue | Aucun |
+pulse | Pulse | Inconnu | Inconnu | Joueur | Nexus Verde FC | Inconnue | Aucun |
+root | Root | Inconnu | Inconnu | Joueur | Nexus Verde FC | Inconnue | Aucun |
+veuve-noire | La Veuve noire | Homme | Inconnu | Gardien | Russie | Russe | Veuve noire |
+mangouste | La Mangouste | Homme | Inconnu | Entraîneur | Russie | Russe | Mangouste |
+kangourou | Le Kangourou | Homme | Inconnu | Joueur | Sénégal | Sénégalaise | Kangourou | Le Kangourou sénégalais
+cygne-noir | Le Cygne noir | Homme | Inconnu | Joueur | Sénégal | Sénégalaise | Cygne noir |
+blaze | Blaze (Inferno) | Homme | Inconnu | Joueur | Inferno FC | Inconnue | Lièvre | Blaze;L'Explosion pure
+vulkan | Vulkan | Homme | Inconnu | Joueur | Inferno FC | Inconnue | Lion | Le Prédateur final
+flash | Flash | Inconnu | Inconnu | Joueur | Inferno FC | Inconnue | Aucun |
+tempo | Tempo | Inconnu | Inconnu | Joueur | Inferno FC | Inconnue | Aucun |
+ember-inferno | Ember (Inferno) | Inconnu | Inconnu | Joueur | Inferno FC | Inconnue | Aucun | Ember
+ripple | Ripple | Inconnu | Inconnu | Joueur | Inferno FC | Inconnue | Aucun |
+grit | Grit | Inconnu | Inconnu | Joueur | Inferno FC | Inconnue | Aucun |
+crypt | Crypt | Homme | Inconnu | Joueur | Obsidian Lock FC | Inconnue | Tardigrade | Le Scelleur
+null | Null | Homme | Inconnu | Joueur | Obsidian Lock FC | Inconnue | Poisson-ballon | Le Vide défensif
+grave | Grave | Inconnu | Inconnu | Joueur | Obsidian Lock FC | Inconnue | Aucun |
+onyx | Onyx | Inconnu | Inconnu | Joueur | Obsidian Lock FC | Inconnue | Aucun |
+dreg | Dreg | Inconnu | Inconnu | Joueur | Obsidian Lock FC | Inconnue | Aucun |
+ember-obsidian | Ember (Obsidian) | Inconnu | Inconnu | Joueur | Obsidian Lock FC | Inconnue | Aucun | Ember
+roc-anglais | Le Roc (Angleterre) | Homme | Inconnu | Joueur | Angleterre | Anglaise | Aucun | Le Roc
+chien-de-garde | Le Chien de garde | Homme | Inconnu | Joueur | Angleterre | Anglaise | Aucun |
+metronome-anglais | Le Métronome (Angleterre) | Homme | Inconnu | Joueur | Angleterre | Anglaise | Aucun | Le Métronome
+connecteur | Le Connecteur | Homme | Inconnu | Joueur | Angleterre | Anglaise | Aucun |
+rempart-anglais | Le Rempart (Angleterre) | Homme | Inconnu | Gardien | Angleterre | Anglaise | Aucun | Le Rempart
+metronome-nexus | Le Métronome (Nexus FC) | Homme | Inconnu | Joueur | Nexus FC | Inconnue | Aucun | Le Métronome
+relais | Le Relais | Homme | Inconnu | Joueur | Nexus FC | Inconnue | Aucun |
+mur-gauche | Le Mur gauche | Homme | Inconnu | Joueur | Nexus FC | Inconnue | Aucun |
+verrou | Le Verrou | Homme | Inconnu | Joueur | Nexus FC | Inconnue | Aucun |
+mur-ecorche | Le Mur écorché | Homme | Inconnu | Gardien | PYE | Inconnue | Aucun |
+liberateur | Le Libérateur | Homme | Inconnu | Gardien | Espagne | Espagnole | Aucun |
+roc-espagnol | Le Roc (Espagne) | Homme | Inconnu | Joueur | Espagne | Espagnole | Aucun | Le Roc
+accelerateur | L'Accélérateur | Homme | Inconnu | Joueur | Espagne | Espagnole | Aucun |
+coureur | Le Coureur | Homme | Inconnu | Joueur | Espagne | Espagnole | Aucun |
+el-maestro | El Maestro | Homme | Inconnu | Entraîneur | Espagne | Espagnole | Aucun | Le Catalyseur
+portiere | Portiere | Homme | Inconnu | Gardien | Italie | Italienne | Aucun |
+bastione | Bastione | Homme | Inconnu | Joueur | Italie | Italienne | Aucun |
+muraglia | Muraglia | Homme | Inconnu | Joueur | Italie | Italienne | Aucun |
+regista | Regista | Homme | Inconnu | Joueur | Italie | Italienne | Aucun |
+innesco | Innesco | Homme | Inconnu | Joueur | Italie | Italienne | Aucun |
+scudo | Scudo | Homme | Inconnu | Joueur | Italie | Italienne | Aucun |
+guardiao | Guardião | Homme | Inconnu | Gardien | Brésil | Brésilienne | Jaguar | Le Veilleur
+serpente | Serpente | Homme | Inconnu | Joueur | Brésil | Brésilienne | Anaconda | Le Mur silencieux
+mestre-alegria | Mestre Alegria | Homme | Inconnu | Entraîneur | Brésil | Brésilienne | Aucun | Le Directeur artistique
+iron-wall | Iron Wall | Inconnu | Inconnu | Joueur | Beast Academy | Inconnue | Aucun |
+shadow | Shadow | Inconnu | Inconnu | Joueur | Beast Academy | Inconnue | Aucun |
+blaze-beast | Blaze (Beast Academy) | Inconnu | Inconnu | Joueur | Beast Academy | Inconnue | Aucun | Blaze
+fang | Fang | Inconnu | Inconnu | Joueur | Beast Academy | Inconnue | Aucun |
+raven | Raven | Inconnu | Inconnu | Gardien | Beast Academy | Inconnue | Aucun |

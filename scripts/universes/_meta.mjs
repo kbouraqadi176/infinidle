@@ -1,5 +1,6 @@
 // Métadonnées d'affichage des univers (ordre, libellé, couleur d'accent) et ordre des catégories.
 export const UNIVERSES = [
+  { id: 'prima', label: 'PRIMA Origins', acc: '#9d8cff', cats: ['perso'] },
   { id: 'lol', label: 'League of Legends', acc: '#c8aa6e', cats: ['champ', 'objets'] },
   { id: 'valorant', label: 'Valorant', acc: '#ff4655', cats: ['agents', 'armes', 'cartes'] },
   { id: 'mcu', label: 'Marvel (MCU)', acc: '#e23636', cats: ['perso', 'oeuvres'] },

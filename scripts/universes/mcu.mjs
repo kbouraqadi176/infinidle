@@ -30,7 +30,7 @@ export async function run() {
   writeCategory('mcu', 'perso', {
     label: 'Personnages',
     cols: [{ key: 'genre', label: 'Genre', type: 'eq' }, { key: 'espece', label: 'Espèce', type: 'multi' }, { key: 'aff', label: 'Affiliations', type: 'multi' }, { key: 'acteur', label: 'Acteur / actrice', type: 'eq' }, { key: 'annee', label: '1re apparition', type: 'num' }, { key: 'nb', label: 'Apparitions', type: 'num' }],
-    note: 'Apparitions = nombre de films et séries (MCU Wiki). Statut : situation connue à la dernière apparition.',
+    note: 'Apparitions = nombre de films et séries (MCU Wiki).',
     sources: [{ name: 'Wikidata (CC0)', url: 'https://www.wikidata.org' }, { name: 'Marvel Cinematic Universe Wiki (CC BY-SA)', url: 'https://marvelcinematicuniverse.fandom.com' }], entries: E,
   });
 }

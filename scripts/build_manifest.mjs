@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { OUT, norm } from './lib/common.mjs';
 import { UNIVERSES } from './universes/_meta.mjs';
+import { flagCode } from './lib/flags.mjs';
 
 // Colonnes retirées parce qu'elles ne donnent presque aucun indice (valeur quasi unique, quasi toujours inconnue ou toujours différente).
 // Appliqué ici pour que la suppression survive à chaque régénération des données.
@@ -18,9 +19,29 @@ function dropCols(d) {
   const idx = new Set(d.cols.map((c, i) => keys.includes(c.key) ? i : -1).filter(i => i >= 0)); if (!idx.size) return;
   d.cols = d.cols.filter((_, i) => !idx.has(i)); for (const e of d.entries) e.v = e.v.filter((_, i) => !idx.has(i));
 }
+// Droits d'image : pas de photo de joueur (drapeau de la nationalité à la place), pas d'image Fandom pour le MCU,
+// et pour Harry Potter seulement les images fournies par HP-API. Sans image, le jeu affiche un rond avec les initiales.
+// adresses mortes chez l'hébergeur (404) : on ne les demande plus, le jeu affiche les initiales
+const DEAD = ['Hanzo_and_The_Salamander.png'];
+function imagePolicy(d) {
+  for (const e of d.entries) if (e.img && DEAD.some(x => e.img.includes(x))) delete e.img;
+  const id = d.universe + '/' + d.id;
+  if (id === 'foot/joueurs') {
+    const i = d.cols.findIndex(c => c.key === 'nat');
+    for (const e of d.entries) { const code = flagCode(e.v[i]); if (code) e.img = `https://flagcdn.com/w80/${code}.png`; else delete e.img; e.nopic = true; }
+    d.avatars = true; d.imageCredit = 'Drapeaux : flagcdn.com. Aucune photo de joueur.';
+  }
+  if (id === 'mcu/perso') { for (const e of d.entries) delete e.img; d.avatars = true; delete d.imageCredit; }
+  if (id === 'hp/perso') for (const e of d.entries) if (e.img && !e.img.startsWith('https://ik.imagekit.io/')) delete e.img;
+  if (d.entries.some(e => e.img)) d.avatars = true;
+  // images au fond transparent (posées telles quelles sur le fond des cartes) ou drapeaux ; les autres vont en médaillon
+  if (['pokemon/pokemon', 'valorant/agents', 'valorant/armes'].includes(id)) d.art = 'cut';
+  if (id === 'foot/joueurs') d.art = 'flag';
+}
 const clean = s => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s;
 function finalize(d) {
   dropCols(d);
+  imagePolicy(d);
   d.entries = d.entries.filter(e => norm(clean(e.n)));
   for (const e of d.entries) { e.n = clean(e.n); e.v = e.v.map(v => Array.isArray(v) ? [...new Set(v.map(clean))] : clean(v)); }
   // libellés : on garde l'orthographe la plus fréquente parmi celles qui se normalisent pareil

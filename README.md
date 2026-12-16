@@ -2,7 +2,7 @@
 
 Jeu de devinettes en mode **infini**, inspiré de LoLdle et Wordle : on choisit un univers, puis une catégorie, on propose des noms, et chaque attribut passe au vert (exact), orange (partiel) ou rouge (faux), avec une flèche ▲ ▼ pour les nombres. Dès qu'on trouve, une nouvelle partie démarre. Trois difficultés par catégorie : **Facile** (les 20 % les plus connus), **Normal** (les 50 %), **Expert** (tout). L'autocomplétion propose toujours toute la base, et accepte les alias (nom anglais, japonais, surnoms).
 
-Projet de fan **non officiel**, sans lien avec les ayants droit. Aucune image officielle.
+Projet de fan **non officiel**, sans lien avec les ayants droit. Les images appartiennent à leurs ayants droit respectifs.
 
 ## Lancer le jeu
 
@@ -57,6 +57,35 @@ tests/
   ui.mjs                tests d'interface (Playwright headless : un navigateur, un onglet, tout fermé à la fin)
   spotcheck.mjs         compare des entrées connues avec leurs attributs
 ```
+
+## PRIMA Origins (manga original)
+
+La table des personnages se tient à la main : `scripts/manual/prima.txt` (une ligne par personnage). Elle est déjà expurgée des secrets de l'intrigue ; ce dépôt est public.
+
+```powershell
+node scripts/universes/prima.mjs
+```
+```powershell
+node scripts/build_manifest.mjs
+```
+```powershell
+node scripts/validate.mjs
+```
+
+- La construction **échoue** sur un doublon, une colonne vide, un libellé non normalisé ou une chaîne interdite (`scripts/prima/antispoiler.mjs`).
+- Portraits : `public/images/prima/<identifiant>.webp`. Remplacer un fichier suffit ; pour en ajouter un, relancer ensuite la construction (aucun code à toucher). Le CF reste toujours une silhouette noire.
+- Détourage (rembg, modèles `isnet-anime` et `isnet-general-use`, environnement à part) : originaux dans `.cache/prima/portraits/`, réglages dans `scripts/prima/portraits.txt`, puis `.cache/rembg-venv/Scripts/python -I scripts/prima/detoure.py`. Aucune lettre ne doit rester visible.
+- Visages des planches d'équipes : seulement s'ils mesurent au moins 70 px de large dans l'image d'origine.
+- `public/images/prima/MANQUANTS.md` (non versionné) : les personnages sans illustration.
+- Nouvelles planches dans les documents de création (lecture seule) :
+  1. `node scripts/prima/extract_docx.mjs "C:/chemin/PRIMA_Origins/SOURCES"` (images dans `.cache/`, jamais publié) ;
+  2. ajouter les lignes « id image x y côté » dans `scripts/prima/crops.txt` et « id 0 0 0 g1 » dans `scripts/prima/portraits.txt` ;
+  3. relancer `detoure.py` (voir plus haut), puis **regarder** le résultat avant de garder.
+- Test : `node tests/prima.mjs`.
+
+## Images des autres univers
+
+Aucune image n'est copiée dans le dépôt : elles sont chargées depuis les API publiques à l'affichage, et remplacées par un rond avec les initiales si elles manquent. Football : drapeau de la nationalité (flagcdn.com), aucune photo de joueur. MCU : aucune image.
 
 ## Tests
 
