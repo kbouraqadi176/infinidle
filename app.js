@@ -1,5 +1,5 @@
 // Infinidle : jeu de devinettes infini. Les données sont chargées à la demande depuis data/<univers>/<catégorie>.json.
-import { $, esc, DIFFS, store, save, loadData, show, cmp, safeImg, avatar, searchBox, sound, confetti, availableModes, candidates, loadQuotes, quoteOf, quoteClues, drawRiddle } from './core.js';
+import { $, esc, DIFFS, store, save, loadData, show, cmp, safeImg, riddleImg, avatar, searchBox, sound, confetti, availableModes, candidates, loadQuotes, quoteOf, quoteClues, drawRiddle } from './core.js';
 import { openMulti, leave, inRoom } from './multi.js';
 
 const st = k => store[k] || (store[k] = { played: 0, tries: 0, streak: 0, best: 0, recent: [] });
@@ -65,7 +65,7 @@ function hintable() {
 
 function riddle() {
   const wrong = G.g.filter(x => x !== G.t).length;
-  drawRiddle($('riddle'), { mode: mode(), img: G.t.img, quote: G.quote, clues: mode() === 'citation' ? quoteClues(DATA, G.t, wrong) : [], wrong, done: G.done });
+  drawRiddle($('riddle'), { mode: mode(), img: riddleImg(G.t), quote: G.quote, clues: mode() === 'citation' ? quoteClues(DATA, G.t, wrong) : [], wrong, done: G.done });
 }
 
 function render() {
