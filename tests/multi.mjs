@@ -61,6 +61,13 @@ try {
     ok((await f[1].textContent('.move')).includes('Magicarpe'), 'les autres voient le nom proposé');
     ok(await f[0].locator('.eye').count() === expected, 'le joueur sait lesquelles de ses cases sont vues');
     ok(await f[1].locator('#mq').isEnabled() && await f[0].locator('#mq').isDisabled(), 'la main passe au joueur suivant');
+    await f[1].fill('#mq', 'Magicarpe');
+    ok(await f[1].locator('#msug button[data-n="Magicarpe"]').count() === 0, 'un nom proposé disparaît pour tous les joueurs');
+    await f[1].fill('#mq', ''); await f[1].click('#mq + .listbtn');
+    ok(await f[1].locator('#msug.liste button').count() >= 50 && await f[1].locator('#msug button[data-n="Magicarpe"]').count() === 0, 'liste déroulante : tous les noms restants');
+    ok(await f[1].locator('#msug.liste button .ava').count() >= 50, 'liste déroulante : avec les images');
+    await f[1].click('#mq + .listbtn');
+    ok(!await f[1].locator('#msug').isVisible(), 'liste déroulante : le bouton la referme');
     await f[1].click('button[data-a="giveup"]'); await settle();
     ok(await f[2].locator('#mq').isEnabled(), 'abandon : la main passe, le joueur est sauté');
     await f[2].click('button[data-a="giveup"]'); await settle();
@@ -76,11 +83,11 @@ try {
   await f[0].selectOption('#su', 'valorant'); await f[0].selectOption('#sc', 'cartes'); await f[0].selectOption('#sd', 'expert'); await settle();
   await f[0].click('#start'); await settle(); await settle();
   const maps = await page.evaluate(async () => (await (await fetch('/data/valorant/cartes.json')).json()).entries.map(e => e.n));
-  const done = { 0: new Set(), 1: new Set(), 2: new Set() };
+  const done = new Set();
   for (let t = 0; t < 45 && !await won(); t++) {
     let i = -1; for (let k = 0; k < 3; k++) if (await f[k].locator('#mq').isEnabled()) i = k;
     if (i < 0) { await settle(); continue; }
-    const n = maps.find(m => !done[i].has(m)); done[i].add(n);
+    const n = maps.find(m => !done.has(m)); done.add(n);
     await f[i].fill('#mq', n); await f[i].locator(`#msug button[data-n="${n}"]`).dispatchEvent('mousedown'); await page.waitForTimeout(250);
   }
   await settle();
@@ -106,6 +113,7 @@ try {
     let i = 0; for (let k = 0; k < 3; k++) if (await f[k].locator('#mq').isEnabled()) i = k;
     await f[i].fill('#mq', 'a'); await f[i].locator('#msug button').first().dispatchEvent('mousedown'); await settle();
     const other = (i + 1) % 3;
+    if (m !== 'citation' && !(await f[0].getAttribute('#mbanner', 'class')).includes('end')) ok(await f[other].locator('#mlog .ava, #msug .ava').count() === 0, `${m} : aucune vignette pendant la manche`);
     ok(await f[other].locator('.move .verdict').count() === 1 && await f[other].locator('.move .c').count() === 0, `${m} : proposition visible des autres, sans couleurs`);
     if (m === 'image' && !(await f[0].getAttribute('#mbanner', 'class')).includes('end')) ok((await look(other)) !== seen[other], 'image : elle se précise pour tout le monde après une erreur');
     if (m !== 'citation') await f[1].waitForFunction(() => { const e = document.querySelector('#mriddle img'); return e.complete && e.naturalWidth > 0; }, null, { timeout: 15000 }).catch(() => {});

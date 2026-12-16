@@ -9,6 +9,8 @@ const yearOf = s => { const parts = s.split(/\s;\s/); let best = null; for (cons
 export async function run() {
   console.log('MCU');
   const list = await sparql('SELECT ?p ?en ?fr ?sl WHERE { ?p wdt:P1080 wd:Q642878; wikibase:sitelinks ?sl. SERVICE wikibase:label { bd:serviceParam wikibase:language "en". ?p rdfs:label ?en } OPTIONAL{?p rdfs:label ?fr FILTER(LANG(?fr)="fr")} } ORDER BY DESC(?sl) LIMIT 450');
+  // personnages de Spider-Man: Brand New Day (2026) pas encore listés par Wikidata : [titre de la page, nom affiché]
+  for (const [en, fr] of [['Jean Grey', 'Jean Grey'], ['Lonnie Lincoln', 'Tombstone'], ['Frederick Myers', 'Boomerang'], ['Tarantula', 'Tarantula']]) if (!list.some(r => r.en === en || r.fr === fr)) list.push({ en, fr, sl: 20, neuf: true });
   const out = [], skipped = [];
   for (const r of list) {
     const i = await fandomInfobox(HOST, r.en); if (!i) { skipped.push(r.en); continue; }
@@ -22,7 +24,8 @@ export async function run() {
     const actor = clean(clean(i.actor || '', 'Actors?'), 'Portrayed by').split(/\s;\s/)[0].replace(/\s*\(.*\)/, '').replace(/\s+/g, ' ').trim() || 'Inconnu';
     if (!gender || !year) continue;
     const wikiName = (i.name || '').replace(/\s*Real Name.*$/, '').trim(); const codenames = (i.alias || '').replace(/^Aliases\s*/i, '').split(/\s;\s|Codenames|Nicknames|Undercover Aliases|In-Universe Media/).map(x => x.trim()).filter(x => x && x.length < 24 && /^[\x20-\x7e]+$/.test(x)).slice(0, 5);
-    out.push({ n: r.fr || r.en, aliases: [...(r.fr ? [r.en] : []), wikiName, ...codenames].filter(Boolean), img: i._img, sl: +r.sl + nApps, v: [gender, [species], aff.length ? aff.slice(0, 2) : ['Aucune'], actor, year, nApps] });
+    out.push({ n: r.fr || r.en, // personnages du nouveau film : pas de surnoms, pour ne rien révéler de l'intrigue
+      aliases: r.neuf ? [] : [...(r.fr ? [r.en] : []), wikiName, ...codenames].filter(Boolean), img: i._img, sl: +r.sl + nApps, v: [gender, [species], aff.length ? aff.slice(0, 2) : ['Aucune'], actor, year, nApps] });
   }
   const seen = new Set(); const E = out.filter(x => !seen.has(x.n) && seen.add(x.n));
   const pop = popFromScores(E, x => x.sl); E.forEach((x, i) => { x.pop = pop[i]; delete x.sl; });

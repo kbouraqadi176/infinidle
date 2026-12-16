@@ -22,8 +22,10 @@ const entries = lines.map((line, i) => {
   if (age !== 'Inconnu' && !/^\d+$/.test(age)) errors.push('âge non normalisé : ' + id);
   const list = NAT[nat] || [nat];
   if (list.some(x => x !== 'Inconnue' && !Object.values(CONT).flat().includes(x))) errors.push('nationalité inconnue de la table : ' + nat);
-  const e = { n, aliases: al ? al.split(';').map(s => s.trim()).filter(Boolean) : [], pop: +(1 - i / Math.max(1, lines.length - 1)).toFixed(4),
-    v: [genre, age === 'Inconnu' ? 'Inconnu' : +age, role, aff.split(';').map(s => s.trim()), list, totem] };
+  // le totem n'est pas une colonne (unique, il ne donne aucun indice) : il sert seulement à la recherche
+  const alias = [...(al ? al.split(';') : []), ...(['Inconnu', 'Aucun'].includes(totem) ? [] : [totem])].map(s => s.trim()).filter(Boolean);
+  const e = { n, aliases: [...new Set(alias)], pop: +(1 - i / Math.max(1, lines.length - 1)).toFixed(4),
+    v: [genre, age === 'Inconnu' ? 'Inconnu' : +age, role, aff.split(';').map(s => s.trim()), list] };
   // Le CF reste une silhouette noire, même si un fichier était déposé à son nom.
   if (id === 'cf') { e.mystery = true; e.nopic = true; }
   // seul un fichier présent est demandé (un fichier absent ferait une erreur 404 dans le navigateur)
@@ -54,7 +56,6 @@ writeCategory('prima', 'perso', {
     { key: 'role', label: 'Rôle', type: 'eq', groups: ROLES },
     { key: 'affil', label: 'Affiliation', type: 'multi' },
     { key: 'nat', label: 'Nationalité', type: 'multi', groups },
-    { key: 'totem', label: 'Totem', type: 'eq' },
   ],
   note: 'Âges en 2026. « Inconnu » : non précisé, ou tenu secret pour ne rien dévoiler.',
   sources: [{ name: 'Dossier de création de PRIMA Origins', note: 'manga original en cours d\'écriture' }],

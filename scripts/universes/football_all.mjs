@@ -32,6 +32,22 @@ export async function run() {
   const actives = act.map(p => ({ k: norm(p.name), n: p.name, aliases: [], img: p.image_url || undefined, rank: (+p.highest_market_value_in_eur || 0) + +p.market_value_in_eur, st: 'Joueur actif', nat: fr(p.country_of_citizenship), pos: SUB[p.sub_position] || POSMAIN[p.position], birth: +p.date_of_birth.slice(0, 4), club: clean(p.current_club_name), champ: LEAGUE[p.current_club_domestic_competition_id] }));
   for (const a of actives) seen.add(a.k);
 
+  // Transferts récents : le champ « club actuel » du jeu de données peut avoir une saison de retard ; le dernier transfert daté fait foi.
+  const today = new Date().toISOString().slice(0, 10), since = today.slice(0, 4) + '-06-01';
+  const last = new Map();
+  for (const t of await load('transfers')) if (t.transfer_date >= since && t.transfer_date <= today && (!last.has(t.player_id) || last.get(t.player_id).transfer_date < t.transfer_date)) last.set(t.player_id, t);
+  const clubBy = new Map(clubs.map(c => [c.club_id, c]));
+  const manual = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'manual', 'transferts.json'), 'utf8')); // nom -> [club, championnat]
+  act.forEach((p, i) => {
+    const t = last.get(p.player_id), a = actives[i];
+    if (t) {
+      const c = clubBy.get(t.to_club_id);
+      if (/^(Without Club|Retired|Career break|Unknown)$/i.test(t.to_club_name)) Object.assign(a, { club: 'Sans club', champ: 'Aucun' });
+      else Object.assign(a, { club: clean(c?.name || t.to_club_name), champ: LEAGUE[c?.domestic_competition_id] || 'Autre' });
+    }
+    if (manual[p.name]) [a.club, a.champ] = manual[p.name];
+  });
+
   // 2. Retraités : Wikidata par tranches de notoriété (nombre de pages Wikipédia)
   const wd = new Map();
   for (const [mn, mx] of [[60, 9999], [45, 60], [38, 45], [32, 38], [28, 32], [24, 28]]) {

@@ -2,7 +2,9 @@
 // mais seulement une partie de leurs couleurs, tirée au hasard. L'hôte calcule tout et n'envoie à chacun que ce qu'il a le droit de voir.
 import { $, esc, DIFFS, store, save, loadData, show, cmp, avatar, searchBox, sound, confetti, MODES, availableModes, candidates, loadQuotes, quoteOf, quoteClues, drawRiddle } from './core.js';
 
-const vignette = (data, x, cls = '') => store.images !== false && data?.avatars && x ? avatar(x, cls, data.art) : '';
+// image floue et silhouette : aucune vignette tant que la manche dure
+const blind = () => V && V.phase !== 'end' && ['image', 'silhouette'].includes(V.settings.m);
+const vignette = (data, x, cls = '') => store.images !== false && !blind() && data?.avatars && x ? avatar(x, cls, data.art) : '';
 import { hostRoom, joinRoom } from './net.js';
 
 const COLORS = ['#ff5d5d', '#4aa8ff', '#3ecf8e', '#ffcf3f', '#c77dff', '#ff9f43', '#2ed6d6', '#ff7ac6'];
@@ -59,7 +61,7 @@ async function startRound() {
 function hostGuess(p, name) {
   if (H.phase !== 'play' || H.turn !== p.id || p.out) return;
   const x = H.data.entries.find(e => e.n === name);
-  if (!x || H.log.some(l => l.by === p.id && l.n === name)) return;
+  if (!x || H.log.some(l => l.n === name)) return; // un nom déjà proposé est éliminé pour tout le monde
   const classic = H.settings.m === 'classique';
   const cells = classic ? x.v.map((v, i) => cmp(v, H.target.v[i], H.data.cols[i])) : []; // les autres modes ne donnent aucune couleur
   H.log.push({ by: p.id, n: x.n, cells, open: classic ? pickColumns(H.data.cols.length) : [], hit: x === H.target });
@@ -262,7 +264,7 @@ function board() {
       <p class="info" id="mstatus"></p>
       <div class="legend" id="mlegend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--part)"></i>Partiel</span><span><i style="background:var(--no)"></i>Faux</span><span><i class="hid"></i>Caché aux autres</span></div>
       <div id="mlog"></div></div>`;
-    search = searchBox($('mq'), $('msug'), () => DATA && DATA.entries, () => new Set(V.log.filter(l => l.by === V.me).map(l => l.n)), n => send({ t: 'guess', n }), x => vignette(DATA, x, 'sm'));
+    search = searchBox($('mq'), $('msug'), () => DATA && DATA.entries, () => new Set(V.log.map(l => l.n)), n => send({ t: 'guess', n }), x => vignette(DATA, x, 'sm'));
     $('mactions').addEventListener('click', e => {
       const a = e.target.closest('button')?.dataset.a;
       if (a === 'giveup') send({ t: 'giveup' });

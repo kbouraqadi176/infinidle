@@ -70,6 +70,11 @@ try {
         for (const n of new Set([...long, wide])) await choose(n);
         await page.fill('#q', target.slice(0, 3)); await check('autocomplétion'); await page.fill('#q', '');
         await check(mode);
+        if (['image', 'silhouette'].includes(mode)) {
+          await page.click('#q ~ .listbtn');
+          if (await page.locator('#sug .ava, #grid .ava').count()) problems.add(`${where} : des vignettes permettent de deviner`);
+          await page.click('#q ~ .listbtn');
+        }
         await choose(target);
         await page.locator('#win').waitFor({ state: 'visible', timeout: 5000 });
         await page.waitForTimeout(150);

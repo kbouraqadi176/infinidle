@@ -193,3 +193,12 @@ footer a{color:var(--acc)}
 /* portraits PRIMA très sombres en petit : éclaircis à l'affichage seulement */
 .ava img[src$="prima/vittorio.webp"],.ava img[src$="prima/nikolas.webp"],.ava img[src$="prima/santi.webp"],
 .cartes .ava img[src$="prima/vittorio.webp"],.cartes .ava img[src$="prima/nikolas.webp"],.cartes .ava img[src$="prima/santi.webp"]{filter:brightness(1.4) contrast(1.06) saturate(.92)}
+
+/* bouton ▾ : liste déroulante de tous les noms encore possibles, avec les images */
+.search input{padding-right:62px}
+.listbtn{position:absolute;right:6px;top:5px;width:48px;height:44px;border:0;border-radius:10px;background:var(--card2);color:var(--ink);font-size:22px;cursor:pointer}
+.listbtn[aria-expanded=true]{background:var(--acc)}
+.listbtn:disabled{opacity:.4;cursor:default}
+#sug.liste,#msug.liste{max-height:min(440px,60vh);overscroll-behavior:contain}
+#sug.liste button,#msug.liste button{display:flex;align-items:center;gap:12px;padding:6px 14px}
+#sug.liste .ava.sm,#msug.liste .ava.sm{width:56px;height:56px;margin:0;font-size:16px}

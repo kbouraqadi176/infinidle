@@ -20,7 +20,7 @@ export async function get(url, opts = {}) {
   fs.mkdirSync(CACHE, { recursive: true });
   const h = crypto.createHash('sha1').update(method + url + (body || '')).digest('hex');
   const file = path.join(CACHE, h + (json ? '.json' : '.txt'));
-  if (fs.existsSync(file) && (Date.now() - fs.statSync(file).mtimeMs) / 36e5 < ttlH) {
+  if (!process.env.INFINIDLE_FRESH && fs.existsSync(file) && (Date.now() - fs.statSync(file).mtimeMs) / 36e5 < ttlH) {
     const t = fs.readFileSync(file, 'utf8');
     return json ? JSON.parse(t) : t;
   }
@@ -50,7 +50,7 @@ export async function get(url, opts = {}) {
 export async function download(url, name, ttlH = 24 * 7) {
   fs.mkdirSync(CACHE, { recursive: true });
   const file = path.join(CACHE, name);
-  if (fs.existsSync(file) && (Date.now() - fs.statSync(file).mtimeMs) / 36e5 < ttlH) return file;
+  if (!process.env.INFINIDLE_FRESH && fs.existsSync(file) && (Date.now() - fs.statSync(file).mtimeMs) / 36e5 < ttlH) return file;
   const r = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
   fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
