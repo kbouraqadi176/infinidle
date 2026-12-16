@@ -73,27 +73,38 @@ document.addEventListener('load', e => {
 
 // ---- champ de recherche avec autocomplétion (flèches, Entrée, clic)
 export function searchBox(input, box, entries, used, pick, icon = () => '') {
-  let sel = 0;
-  const hide = () => { box.style.display = 'none'; };
+  // « all » : la liste déroulante complète (bouton ▾), affichée par paquets au fil du défilement
+  let sel = 0, all = false, out = [], shown = 0;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'listbtn'; btn.textContent = '▾'; btn.title = 'Voir la liste'; btn.setAttribute('aria-label', 'Voir la liste des noms'); btn.setAttribute('aria-expanded', 'false'); btn.disabled = input.disabled;
+  input.after(btn);
+  new MutationObserver(() => { btn.disabled = input.disabled; if (input.disabled) hide(); }).observe(input, { attributes: true, attributeFilter: ['disabled'] });
+  const hide = () => { box.style.display = 'none'; all = false; box.classList.remove('liste'); btn.setAttribute('aria-expanded', 'false'); };
+  const item = ([, x, via], i) => `<button role="option" data-n="${esc(x.n)}" aria-selected="${i === sel}">${icon(x)}<span>${esc(x.n)}</span>${via ? `<small>(${esc(via)})</small>` : ''}</button>`;
+  const more = () => { if (shown >= out.length) return; const from = shown; shown = Math.min(out.length, shown + 80); box.insertAdjacentHTML('beforeend', out.slice(from, shown).map((o, i) => item(o, from + i)).join('')); };
   const refresh = () => {
     const q = norm(input.value), list = entries();
-    if (!q || !list || input.disabled) return hide();
-    const skip = used(), out = [];
+    if ((!q && !all) || !list || input.disabled) return hide();
+    const skip = used(); out = [];
     for (const x of list) {
       if (skip.has(x.n)) continue;
       const nn = norm(x.n); let rank, via = null;
-      if (nn.startsWith(q)) rank = 0; else if (nn.includes(q)) rank = 1;
+      if (!q || nn.startsWith(q)) rank = 0; else if (nn.includes(q)) rank = 1;
       else { const a = (x.aliases || []).find(a => norm(a).startsWith(q)) || (x.aliases || []).find(a => norm(a).includes(q)); if (!a) continue; rank = norm(a).startsWith(q) ? 2 : 3; via = a; }
       out.push([rank, x, via]);
     }
     out.sort((a, b) => a[0] - b[0] || a[1].n.localeCompare(b[1].n, 'fr'));
-    const m = out.slice(0, 8); sel = 0;
-    box.innerHTML = m.map(([, x, via], i) => `<button role="option" data-n="${esc(x.n)}" aria-selected="${i === 0}">${icon(x)}${esc(x.n)}${via ? `<small>(${esc(via)})</small>` : ''}</button>`).join('');
-    box.style.display = m.length ? 'block' : 'none';
+    sel = 0; shown = 0; box.innerHTML = '';
+    box.classList.toggle('liste', all); btn.setAttribute('aria-expanded', String(all));
+    if (all) { box.scrollTop = 0; more(); } else { shown = Math.min(8, out.length); box.innerHTML = out.slice(0, shown).map(item).join(''); }
+    box.style.display = out.length ? 'block' : 'none';
   };
+  btn.addEventListener('click', () => { if (all) return hide(); all = true; refresh(); });
+  box.addEventListener('scroll', () => { if (all && box.scrollTop + box.clientHeight > box.scrollHeight - 200) more(); });
   const choose = n => { input.value = ''; hide(); pick(n); };
   input.addEventListener('input', refresh);
   input.addEventListener('keydown', e => {
+    if (all && e.key === 'ArrowDown') more();
     const opts = box.style.display === 'none' ? [] : [...box.querySelectorAll('button')];
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!opts.length) return; e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, i) => o.setAttribute('aria-selected', i === sel)); opts[sel].scrollIntoView({ block: 'nearest' }); }
     else if (e.key === 'Enter' && opts[sel]) { e.preventDefault(); e.stopPropagation(); choose(opts[sel].dataset.n); }

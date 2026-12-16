@@ -10,7 +10,9 @@ store.diff = store.diff || {};
 store.mode = store.mode || {};
 // images affichées par défaut ; le bouton permet de les masquer
 const imgOn = () => store.images !== false;
-const imgTag = (x, cls = '') => imgOn() && DATA.avatars ? avatar(x, cls, DATA.art) : '';
+// image floue et silhouette : aucune vignette tant que la manche dure, pour ne pas deviner en comparant les images
+const blind = () => G && !G.done && ['image', 'silhouette'].includes(mode());
+const imgTag = (x, cls = '') => imgOn() && !blind() && DATA.avatars ? avatar(x, cls, DATA.art) : '';
 const key = () => cur + '/' + cat;
 const diff = () => store.diff[key()] || 'normal';
 
